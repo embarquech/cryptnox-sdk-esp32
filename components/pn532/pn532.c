@@ -1106,7 +1106,6 @@ bool pn532_send_apdu(pn532_t *dev, const uint8_t *apdu, uint8_t apdu_len,
                 } else {
                     ESP_LOGE(PN532_LOG_TAG, "APDU INS=0x%02X: response %u B exceeds capacity %u B",
                              (unsigned)apdu[1], (unsigned)data_len, (unsigned)*response_len);
-                    *response_len = 0U;
                 }
             } else {
                 ESP_LOGE(PN532_LOG_TAG, "APDU INS=0x%02X: ERR=0x%02X",
@@ -1115,6 +1114,10 @@ bool pn532_send_apdu(pn532_t *dev, const uint8_t *apdu, uint8_t apdu_len,
         } else {
             ESP_LOGE(PN532_LOG_TAG, "APDU INS=0x%02X: no ACK", (unsigned)apdu[1]);
         }
+    }
+
+    if (!result) {
+        *response_len = 0U;
     }
 
     return result;
