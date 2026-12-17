@@ -343,7 +343,7 @@ CryptnoxWallet </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="Pn532NfcTransport_8cpp_source.html#l00056">56</a> of file <a class="el" href="Pn532NfcTransport_8cpp_source.html">Pn532NfcTransport.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="Pn532NfcTransport_8h_source.html#l00176">m_dev</a>, and <a class="el" href="pn532_8c_source.html#l01119">pn532_release_target()</a>.</p>
+<p class="reference">References <a class="el" href="Pn532NfcTransport_8h_source.html#l00176">m_dev</a>, and <a class="el" href="pn532_8c_source.html#l01126">pn532_release_target()</a>.</p>
 
 </div>
 </div>
@@ -391,11 +391,11 @@ CryptnoxWallet </dd></dl>
     <tr><td class="paramdir">[in]</td><td class="paramname">apdu</td><td>APDU command bytes (must not be <code>NULL</code>). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">apduLen</td><td>Length of <code class="param">apdu</code> in bytes (≤ <a class="el" href="group__pn532__driver.html#gae43302bd1c27042c417b224a83db7f41">PN532_MAX_APDU_LEN</a>). </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>Caller-allocated buffer for the DataOut bytes. </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">responseLen</td><td>In: capacity of <code class="param">response</code>. Out: number of DataOut bytes written, capped at <code>UINT8_MAX</code> on overflow. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">responseLen</td><td>In: capacity of <code class="param">response</code>. Out: number of DataOut bytes written; 0 on failure. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> on a successful APDU exchange, <code>false</code> otherwise.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>true</code> on a successful APDU exchange, <code>false</code> otherwise, including a response larger than the capacity.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a875e990dadfed0d4832d8837251fd42f" title="Exchange one ISO-DEP APDU with the selected card (large response).">sendAPDULarge</a> </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="Pn532NfcTransport_8cpp_source.html#l00039">39</a> of file <a class="el" href="Pn532NfcTransport_8cpp_source.html">Pn532NfcTransport.cpp</a>.</p>

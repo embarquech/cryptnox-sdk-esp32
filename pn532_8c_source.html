@@ -1234,49 +1234,56 @@ $(function(){initNavTree('pn532_8c_source.html','',''); });
 <div class="line"><a id="l01097" name="l01097"></a><span class="lineno"> 1097</span>                         (<span class="keywordtype">unsigned</span>)((uint32_t)data_offset + (uint32_t)data_len</div>
 <div class="line"><a id="l01098" name="l01098"></a><span class="lineno"> 1098</span>                                    + (uint32_t)<a class="code hl_define" href="pn532_8c.html#a687d24d36298e46cb11b0787bc65b817">PN532_FRAME_TAIL_LEN</a>));</div>
 <div class="line"><a id="l01099" name="l01099"></a><span class="lineno"> 1099</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (err_byte == <a class="code hl_define" href="pn532_8c.html#a98b72f40418749e1b7868fddb62460e4">PN532_EXCHANGE_STATUS_OK</a>) {</div>
-<div class="line"><a id="l01100" name="l01100"></a><span class="lineno"> 1100</span>                uint16_t buf_cap = *response_len;</div>
-<div class="line"><a id="l01101" name="l01101"></a><span class="lineno"> 1101</span>                uint16_t copy_len = (data_len &lt;= buf_cap) ? data_len : buf_cap;</div>
-<div class="line"><a id="l01102" name="l01102"></a><span class="lineno"> 1102</span> </div>
-<div class="line"><a id="l01103" name="l01103"></a><span class="lineno"> 1103</span>                (void)<a class="code hl_function" href="pn532_8c.html#a324df7bb21715dda7419dc46996dc497">pn532_safe_memcpy</a>(response, (<span class="keywordtype">size_t</span>)buf_cap, &amp;frame[data_offset],</div>
-<div class="line"><a id="l01104" name="l01104"></a><span class="lineno"> 1104</span>                                        (<span class="keywordtype">size_t</span>)copy_len);</div>
-<div class="line"><a id="l01105" name="l01105"></a><span class="lineno"> 1105</span>                *response_len = copy_len;</div>
-<div class="line"><a id="l01106" name="l01106"></a><span class="lineno"> 1106</span>                result = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l01107" name="l01107"></a><span class="lineno"> 1107</span>            } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l01108" name="l01108"></a><span class="lineno"> 1108</span>                ESP_LOGE(<a class="code hl_variable" href="pn532_8c.html#aa2b493f4c151028a293150b453fde84f">PN532_LOG_TAG</a>, <span class="stringliteral">&quot;APDU INS=0x%02X: ERR=0x%02X&quot;</span>,</div>
-<div class="line"><a id="l01109" name="l01109"></a><span class="lineno"> 1109</span>                         (<span class="keywordtype">unsigned</span>)apdu[1], (<span class="keywordtype">unsigned</span>)err_byte);</div>
-<div class="line"><a id="l01110" name="l01110"></a><span class="lineno"> 1110</span>            }</div>
-<div class="line"><a id="l01111" name="l01111"></a><span class="lineno"> 1111</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l01112" name="l01112"></a><span class="lineno"> 1112</span>            ESP_LOGE(<a class="code hl_variable" href="pn532_8c.html#aa2b493f4c151028a293150b453fde84f">PN532_LOG_TAG</a>, <span class="stringliteral">&quot;APDU INS=0x%02X: no ACK&quot;</span>, (<span class="keywordtype">unsigned</span>)apdu[1]);</div>
-<div class="line"><a id="l01113" name="l01113"></a><span class="lineno"> 1113</span>        }</div>
-<div class="line"><a id="l01114" name="l01114"></a><span class="lineno"> 1114</span>    }</div>
-<div class="line"><a id="l01115" name="l01115"></a><span class="lineno"> 1115</span> </div>
-<div class="line"><a id="l01116" name="l01116"></a><span class="lineno"> 1116</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l01117" name="l01117"></a><span class="lineno"> 1117</span>}</div>
-</div>
+<div class="line"><a id="l01100" name="l01100"></a><span class="lineno"> 1100</span>                <span class="comment">/* CW_NfcTransport contract: a response that does not fit fails,</span></div>
+<div class="line"><a id="l01101" name="l01101"></a><span class="lineno"> 1101</span><span class="comment">                 * it is never truncated and reported as complete. */</span></div>
+<div class="line"><a id="l01102" name="l01102"></a><span class="lineno"> 1102</span>                <span class="keywordflow">if</span> (<a class="code hl_function" href="pn532_8c.html#a324df7bb21715dda7419dc46996dc497">pn532_safe_memcpy</a>(response, (<span class="keywordtype">size_t</span>)*response_len, &amp;frame[data_offset],</div>
+<div class="line"><a id="l01103" name="l01103"></a><span class="lineno"> 1103</span>                                      (<span class="keywordtype">size_t</span>)data_len) || (data_len == 0U)) {</div>
+<div class="line"><a id="l01104" name="l01104"></a><span class="lineno"> 1104</span>                    *response_len = data_len;</div>
+<div class="line"><a id="l01105" name="l01105"></a><span class="lineno"> 1105</span>                    result = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l01106" name="l01106"></a><span class="lineno"> 1106</span>                } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l01107" name="l01107"></a><span class="lineno"> 1107</span>                    ESP_LOGE(<a class="code hl_variable" href="pn532_8c.html#aa2b493f4c151028a293150b453fde84f">PN532_LOG_TAG</a>, <span class="stringliteral">&quot;APDU INS=0x%02X: response %u B exceeds capacity %u B&quot;</span>,</div>
+<div class="line"><a id="l01108" name="l01108"></a><span class="lineno"> 1108</span>                             (<span class="keywordtype">unsigned</span>)apdu[1], (<span class="keywordtype">unsigned</span>)data_len, (<span class="keywordtype">unsigned</span>)*response_len);</div>
+<div class="line"><a id="l01109" name="l01109"></a><span class="lineno"> 1109</span>                }</div>
+<div class="line"><a id="l01110" name="l01110"></a><span class="lineno"> 1110</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l01111" name="l01111"></a><span class="lineno"> 1111</span>                ESP_LOGE(<a class="code hl_variable" href="pn532_8c.html#aa2b493f4c151028a293150b453fde84f">PN532_LOG_TAG</a>, <span class="stringliteral">&quot;APDU INS=0x%02X: ERR=0x%02X&quot;</span>,</div>
+<div class="line"><a id="l01112" name="l01112"></a><span class="lineno"> 1112</span>                         (<span class="keywordtype">unsigned</span>)apdu[1], (<span class="keywordtype">unsigned</span>)err_byte);</div>
+<div class="line"><a id="l01113" name="l01113"></a><span class="lineno"> 1113</span>            }</div>
+<div class="line"><a id="l01114" name="l01114"></a><span class="lineno"> 1114</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l01115" name="l01115"></a><span class="lineno"> 1115</span>            ESP_LOGE(<a class="code hl_variable" href="pn532_8c.html#aa2b493f4c151028a293150b453fde84f">PN532_LOG_TAG</a>, <span class="stringliteral">&quot;APDU INS=0x%02X: no ACK&quot;</span>, (<span class="keywordtype">unsigned</span>)apdu[1]);</div>
+<div class="line"><a id="l01116" name="l01116"></a><span class="lineno"> 1116</span>        }</div>
+<div class="line"><a id="l01117" name="l01117"></a><span class="lineno"> 1117</span>    }</div>
 <div class="line"><a id="l01118" name="l01118"></a><span class="lineno"> 1118</span> </div>
-<div class="foldopen" id="foldopen01119" data-start="{" data-end="}">
-<div class="line"><a id="l01119" name="l01119"></a><span class="lineno"><a class="line" href="group__pn532__driver.html#gae59c20d07d628e246c7e43d4a1169bff"> 1119</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__pn532__driver.html#gae59c20d07d628e246c7e43d4a1169bff">pn532_release_target</a>(<a class="code hl_struct" href="structpn532__t.html">pn532_t</a> *dev)</div>
-<div class="line"><a id="l01120" name="l01120"></a><span class="lineno"> 1120</span>{</div>
-<div class="line"><a id="l01121" name="l01121"></a><span class="lineno"> 1121</span>    uint8_t cmd[<a class="code hl_define" href="pn532_8c.html#aa30c651654ba14c71274c3e709a74320">PN532_INRELEASE_CMD_LEN</a>];</div>
-<div class="line"><a id="l01122" name="l01122"></a><span class="lineno"> 1122</span>    uint8_t resp[<a class="code hl_define" href="pn532_8c.html#a619fb5e13da4fddd7b5eb40f77f9178b">PN532_INRELEASE_RESP_LEN</a>];</div>
-<div class="line"><a id="l01123" name="l01123"></a><span class="lineno"> 1123</span>    <span class="keywordtype">bool</span> ack_received = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l01124" name="l01124"></a><span class="lineno"> 1124</span>    <span class="keywordtype">bool</span> result = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l01119" name="l01119"></a><span class="lineno"> 1119</span>    <span class="keywordflow">if</span> (!result) {</div>
+<div class="line"><a id="l01120" name="l01120"></a><span class="lineno"> 1120</span>        *response_len = 0U;</div>
+<div class="line"><a id="l01121" name="l01121"></a><span class="lineno"> 1121</span>    }</div>
+<div class="line"><a id="l01122" name="l01122"></a><span class="lineno"> 1122</span> </div>
+<div class="line"><a id="l01123" name="l01123"></a><span class="lineno"> 1123</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l01124" name="l01124"></a><span class="lineno"> 1124</span>}</div>
+</div>
 <div class="line"><a id="l01125" name="l01125"></a><span class="lineno"> 1125</span> </div>
-<div class="line"><a id="l01126" name="l01126"></a><span class="lineno"> 1126</span>    (void)memset(cmd, 0, <span class="keyword">sizeof</span>(cmd));</div>
-<div class="line"><a id="l01127" name="l01127"></a><span class="lineno"> 1127</span>    (void)memset(resp, 0, <span class="keyword">sizeof</span>(resp));</div>
-<div class="line"><a id="l01128" name="l01128"></a><span class="lineno"> 1128</span> </div>
-<div class="line"><a id="l01129" name="l01129"></a><span class="lineno"> 1129</span>    cmd[0] = <a class="code hl_define" href="pn532_8c.html#a88d89fc4d304d31e166a1d5f4bdd84c9">PN532_INRELEASE</a>;</div>
-<div class="line"><a id="l01130" name="l01130"></a><span class="lineno"> 1130</span>    cmd[1] = <a class="code hl_define" href="pn532_8c.html#a847a6fead14e3fa1e804f0c7c60bafd8">PN532_EXCHANGE_TG</a>;</div>
-<div class="line"><a id="l01131" name="l01131"></a><span class="lineno"> 1131</span> </div>
-<div class="line"><a id="l01132" name="l01132"></a><span class="lineno"> 1132</span>    ack_received = <a class="code hl_function" href="pn532_8c.html#a36287bc84f876b1b579c827926f390eb">send_command_check_ack</a>(dev, cmd, <a class="code hl_define" href="pn532_8c.html#aa30c651654ba14c71274c3e709a74320">PN532_INRELEASE_CMD_LEN</a>, <a class="code hl_define" href="pn532_8c.html#a31fd9ce6fcb143651010bf359d7d0976">PN532_CMD_TIMEOUT_MS</a>);</div>
-<div class="line"><a id="l01133" name="l01133"></a><span class="lineno"> 1133</span> </div>
-<div class="line"><a id="l01134" name="l01134"></a><span class="lineno"> 1134</span>    <span class="keywordflow">if</span> (ack_received) {</div>
-<div class="line"><a id="l01135" name="l01135"></a><span class="lineno"> 1135</span>        <a class="code hl_function" href="pn532_8c.html#a3037b5d79269323602fe950e20d4a822">read_data</a>(dev, resp, <a class="code hl_define" href="pn532_8c.html#a619fb5e13da4fddd7b5eb40f77f9178b">PN532_INRELEASE_RESP_LEN</a>);</div>
-<div class="line"><a id="l01136" name="l01136"></a><span class="lineno"> 1136</span>        result = (resp[<a class="code hl_define" href="pn532_8c.html#a911ac906e3a147f227a602b05823fce9">PN532_EXCHANGE_STATUS_OFFSET</a>] == <a class="code hl_define" href="pn532_8c.html#a98b72f40418749e1b7868fddb62460e4">PN532_EXCHANGE_STATUS_OK</a>);</div>
-<div class="line"><a id="l01137" name="l01137"></a><span class="lineno"> 1137</span>    }</div>
+<div class="foldopen" id="foldopen01126" data-start="{" data-end="}">
+<div class="line"><a id="l01126" name="l01126"></a><span class="lineno"><a class="line" href="group__pn532__driver.html#gae59c20d07d628e246c7e43d4a1169bff"> 1126</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__pn532__driver.html#gae59c20d07d628e246c7e43d4a1169bff">pn532_release_target</a>(<a class="code hl_struct" href="structpn532__t.html">pn532_t</a> *dev)</div>
+<div class="line"><a id="l01127" name="l01127"></a><span class="lineno"> 1127</span>{</div>
+<div class="line"><a id="l01128" name="l01128"></a><span class="lineno"> 1128</span>    uint8_t cmd[<a class="code hl_define" href="pn532_8c.html#aa30c651654ba14c71274c3e709a74320">PN532_INRELEASE_CMD_LEN</a>];</div>
+<div class="line"><a id="l01129" name="l01129"></a><span class="lineno"> 1129</span>    uint8_t resp[<a class="code hl_define" href="pn532_8c.html#a619fb5e13da4fddd7b5eb40f77f9178b">PN532_INRELEASE_RESP_LEN</a>];</div>
+<div class="line"><a id="l01130" name="l01130"></a><span class="lineno"> 1130</span>    <span class="keywordtype">bool</span> ack_received = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l01131" name="l01131"></a><span class="lineno"> 1131</span>    <span class="keywordtype">bool</span> result = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l01132" name="l01132"></a><span class="lineno"> 1132</span> </div>
+<div class="line"><a id="l01133" name="l01133"></a><span class="lineno"> 1133</span>    (void)memset(cmd, 0, <span class="keyword">sizeof</span>(cmd));</div>
+<div class="line"><a id="l01134" name="l01134"></a><span class="lineno"> 1134</span>    (void)memset(resp, 0, <span class="keyword">sizeof</span>(resp));</div>
+<div class="line"><a id="l01135" name="l01135"></a><span class="lineno"> 1135</span> </div>
+<div class="line"><a id="l01136" name="l01136"></a><span class="lineno"> 1136</span>    cmd[0] = <a class="code hl_define" href="pn532_8c.html#a88d89fc4d304d31e166a1d5f4bdd84c9">PN532_INRELEASE</a>;</div>
+<div class="line"><a id="l01137" name="l01137"></a><span class="lineno"> 1137</span>    cmd[1] = <a class="code hl_define" href="pn532_8c.html#a847a6fead14e3fa1e804f0c7c60bafd8">PN532_EXCHANGE_TG</a>;</div>
 <div class="line"><a id="l01138" name="l01138"></a><span class="lineno"> 1138</span> </div>
-<div class="line"><a id="l01139" name="l01139"></a><span class="lineno"> 1139</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l01140" name="l01140"></a><span class="lineno"> 1140</span>}</div>
+<div class="line"><a id="l01139" name="l01139"></a><span class="lineno"> 1139</span>    ack_received = <a class="code hl_function" href="pn532_8c.html#a36287bc84f876b1b579c827926f390eb">send_command_check_ack</a>(dev, cmd, <a class="code hl_define" href="pn532_8c.html#aa30c651654ba14c71274c3e709a74320">PN532_INRELEASE_CMD_LEN</a>, <a class="code hl_define" href="pn532_8c.html#a31fd9ce6fcb143651010bf359d7d0976">PN532_CMD_TIMEOUT_MS</a>);</div>
+<div class="line"><a id="l01140" name="l01140"></a><span class="lineno"> 1140</span> </div>
+<div class="line"><a id="l01141" name="l01141"></a><span class="lineno"> 1141</span>    <span class="keywordflow">if</span> (ack_received) {</div>
+<div class="line"><a id="l01142" name="l01142"></a><span class="lineno"> 1142</span>        <a class="code hl_function" href="pn532_8c.html#a3037b5d79269323602fe950e20d4a822">read_data</a>(dev, resp, <a class="code hl_define" href="pn532_8c.html#a619fb5e13da4fddd7b5eb40f77f9178b">PN532_INRELEASE_RESP_LEN</a>);</div>
+<div class="line"><a id="l01143" name="l01143"></a><span class="lineno"> 1143</span>        result = (resp[<a class="code hl_define" href="pn532_8c.html#a911ac906e3a147f227a602b05823fce9">PN532_EXCHANGE_STATUS_OFFSET</a>] == <a class="code hl_define" href="pn532_8c.html#a98b72f40418749e1b7868fddb62460e4">PN532_EXCHANGE_STATUS_OK</a>);</div>
+<div class="line"><a id="l01144" name="l01144"></a><span class="lineno"> 1144</span>    }</div>
+<div class="line"><a id="l01145" name="l01145"></a><span class="lineno"> 1145</span> </div>
+<div class="line"><a id="l01146" name="l01146"></a><span class="lineno"> 1146</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l01147" name="l01147"></a><span class="lineno"> 1147</span>}</div>
 </div>
 <div class="ttc" id="agroup__pn532__driver_html_ga12efa79ee5f449481039c7f927660437"><div class="ttname"><a href="group__pn532__driver.html#ga12efa79ee5f449481039c7f927660437">PN532_I2C_ADDRESS</a></div><div class="ttdeci">#define PN532_I2C_ADDRESS</div><div class="ttdoc">7-bit I²C slave address of the PN532 (fixed in hardware).</div><div class="ttdef"><b>Definition</b> <a href="pn532_8h_source.html#l00063">pn532.h:63</a></div></div>
 <div class="ttc" id="agroup__pn532__driver_html_ga21f52f38564e794861cf365433702df5"><div class="ttname"><a href="group__pn532__driver.html#ga21f52f38564e794861cf365433702df5">pn532_init</a></div><div class="ttdeci">esp_err_t pn532_init(pn532_t *dev, const pn532_config_t *config)</div><div class="ttdoc">Initialise the PN532 and bring it to a ready state.</div><div class="ttdef"><b>Definition</b> <a href="#l00884">pn532.c:884</a></div></div>
@@ -1285,7 +1292,7 @@ $(function(){initNavTree('pn532_8c_source.html','',''); });
 <div class="ttc" id="agroup__pn532__driver_html_ga85ff53b4eb70efa903d9eb40776093ec"><div class="ttname"><a href="group__pn532__driver.html#ga85ff53b4eb70efa903d9eb40776093ec">pn532_get_firmware_version</a></div><div class="ttdeci">uint32_t pn532_get_firmware_version(pn532_t *dev)</div><div class="ttdoc">Query the PN532 firmware version.</div><div class="ttdef"><b>Definition</b> <a href="#l00907">pn532.c:907</a></div></div>
 <div class="ttc" id="agroup__pn532__driver_html_ga9fc8fd45cffeeb668a7abb0d39f75eb4"><div class="ttname"><a href="group__pn532__driver.html#ga9fc8fd45cffeeb668a7abb0d39f75eb4">pn532_sam_config</a></div><div class="ttdeci">bool pn532_sam_config(pn532_t *dev)</div><div class="ttdoc">Configure the PN532&#39;s Security Access Module (SAM).</div><div class="ttdef"><b>Definition</b> <a href="#l00973">pn532.c:973</a></div></div>
 <div class="ttc" id="agroup__pn532__driver_html_gae43302bd1c27042c417b224a83db7f41"><div class="ttname"><a href="group__pn532__driver.html#gae43302bd1c27042c417b224a83db7f41">PN532_MAX_APDU_LEN</a></div><div class="ttdeci">#define PN532_MAX_APDU_LEN</div><div class="ttdoc">Maximum APDU payload length accepted by pn532_send_apdu.</div><div class="ttdef"><b>Definition</b> <a href="pn532_8h_source.html#l00060">pn532.h:60</a></div></div>
-<div class="ttc" id="agroup__pn532__driver_html_gae59c20d07d628e246c7e43d4a1169bff"><div class="ttname"><a href="group__pn532__driver.html#gae59c20d07d628e246c7e43d4a1169bff">pn532_release_target</a></div><div class="ttdeci">bool pn532_release_target(pn532_t *dev)</div><div class="ttdoc">Release the currently selected NFC target.</div><div class="ttdef"><b>Definition</b> <a href="#l01119">pn532.c:1119</a></div></div>
+<div class="ttc" id="agroup__pn532__driver_html_gae59c20d07d628e246c7e43d4a1169bff"><div class="ttname"><a href="group__pn532__driver.html#gae59c20d07d628e246c7e43d4a1169bff">pn532_release_target</a></div><div class="ttdeci">bool pn532_release_target(pn532_t *dev)</div><div class="ttdoc">Release the currently selected NFC target.</div><div class="ttdef"><b>Definition</b> <a href="#l01126">pn532.c:1126</a></div></div>
 <div class="ttc" id="agroup__pn532__driver_html_ggab1c7905a6c1682fc84f8413e32feb333adc9eb09745662542c6798b6ff506dc29"><div class="ttname"><a href="group__pn532__driver.html#ggab1c7905a6c1682fc84f8413e32feb333adc9eb09745662542c6798b6ff506dc29">PN532_TRANSPORT_I2C</a></div><div class="ttdeci">@ PN532_TRANSPORT_I2C</div><div class="ttdef"><b>Definition</b> <a href="pn532_8h_source.html#l00078">pn532.h:78</a></div></div>
 <div class="ttc" id="apn532_8c_html_a0064e6e08419c653219a71f771e030ae"><div class="ttname"><a href="pn532_8c.html#a0064e6e08419c653219a71f771e030ae">PN532_ACK_LEN</a></div><div class="ttdeci">#define PN532_ACK_LEN</div><div class="ttdef"><b>Definition</b> <a href="#l00144">pn532.c:144</a></div></div>
 <div class="ttc" id="apn532_8c_html_a0da2e51fee924a480c4088542980adda"><div class="ttname"><a href="pn532_8c.html#a0da2e51fee924a480c4088542980adda">pn532_recover</a></div><div class="ttdeci">static void pn532_recover(pn532_t *dev)</div><div class="ttdef"><b>Definition</b> <a href="#l00854">pn532.c:854</a></div></div>

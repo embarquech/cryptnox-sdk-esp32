@@ -375,7 +375,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><code>true</code> if the PN532 acknowledged the release successfully, <code>false</code> on communication failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l01119">1119</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l01126">1126</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
 <p class="reference">References <a class="el" href="pn532_8c_source.html#l00121">PN532_CMD_TIMEOUT_MS</a>, <a class="el" href="pn532_8c_source.html#l00201">PN532_EXCHANGE_STATUS_OFFSET</a>, <a class="el" href="pn532_8c_source.html#l00204">PN532_EXCHANGE_STATUS_OK</a>, <a class="el" href="pn532_8c_source.html#l00197">PN532_EXCHANGE_TG</a>, <a class="el" href="pn532_8c_source.html#l00066">PN532_INRELEASE</a>, <a class="el" href="pn532_8c_source.html#l00227">PN532_INRELEASE_CMD_LEN</a>, <a class="el" href="pn532_8c_source.html#l00228">PN532_INRELEASE_RESP_LEN</a>, <a class="el" href="pn532_8c_source.html#l00380">read_data()</a>, and <a class="el" href="pn532_8c_source.html#l00486">send_command_check_ack()</a>.</p>
 
@@ -459,12 +459,11 @@ Functions</h2></td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">apdu</td><td>APDU command bytes (must not be <code>NULL</code>). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">apdu_len</td><td>Length of <code class="param">apdu</code>; must be ≤ <a class="el" href="#gae43302bd1c27042c417b224a83db7f41">PN532_MAX_APDU_LEN</a>. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>Caller-allocated buffer for the card's DataOut. </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">response_len</td><td>In: capacity of <code class="param">response</code> in bytes. Out: number of DataOut bytes actually written. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">response_len</td><td>In: capacity of <code class="param">response</code> in bytes. Out: number of DataOut bytes actually written; 0 on any failure. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> on success (PN532 error byte = 0x00), <code>false</code> on a PN532 transport error, a card-level error, or if <code class="param">apdu_len</code> exceeds <a class="el" href="#gae43302bd1c27042c417b224a83db7f41">PN532_MAX_APDU_LEN</a>.</dd></dl>
-<dl class="section warning"><dt>Warning</dt><dd><code class="param">response</code> must be large enough to hold the full DataOut; if capacity is exceeded the copy is silently truncated to <code class="param">*response_len</code>.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>true</code> on success (PN532 error byte = 0x00), <code>false</code> on a PN532 transport error, a card-level error, if <code class="param">apdu_len</code> exceeds <a class="el" href="#gae43302bd1c27042c417b224a83db7f41">PN532_MAX_APDU_LEN</a>, or if the DataOut does not fit the capacity (nothing is copied; a response is never truncated and reported as complete).</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#gae59c20d07d628e246c7e43d4a1169bff" title="Release the currently selected NFC target.">pn532_release_target</a> </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l01037">1037</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
