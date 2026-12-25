@@ -191,6 +191,7 @@ int uECC_shared_secret(const uint8_t *public_key, const uint8_t *private_key,
                                   static_cast<size_t>(COORD_SIZE_BYTES),
                                   secret);
             }
+            CW_Utils::secure_wipe(shared65, sizeof(shared65));
         }
 
         if (ret == MBEDTLS_OK) {
