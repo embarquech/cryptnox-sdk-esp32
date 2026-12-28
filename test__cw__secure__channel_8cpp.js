@@ -37,6 +37,7 @@ var test__cw__secure__channel_8cpp =
     [ "TEST_CASE", "test__cw__secure__channel_8cpp.html#a539efdc92032ef374f93a2bed41e4bcd", null ],
     [ "TEST_CASE", "test__cw__secure__channel_8cpp.html#a2add00c418f07252ad3c5505af0e4463", null ],
     [ "TEST_CASE", "test__cw__secure__channel_8cpp.html#a64fd474cc2a2dce61dfd72dc61eb3a3d", null ],
+    [ "TEST_CASE", "test__cw__secure__channel_8cpp.html#a633d40001d3f46592417c021fa2a50b4", null ],
     [ "TEST_CASE", "test__cw__secure__channel_8cpp.html#aa33ad5a9d31ed8fcdbc129255a74c5b7", null ],
     [ "TEST_CASE", "test__cw__secure__channel_8cpp.html#a00200476451e93b61725b2920be5e23a", null ],
     [ "TEST_CASE", "test__cw__secure__channel_8cpp.html#ad2aaf6d1424f387a6f69fd351f02d51f", null ],

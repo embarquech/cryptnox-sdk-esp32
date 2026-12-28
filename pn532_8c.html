@@ -189,10 +189,12 @@ Macros</h2></td></tr>
 <tr class="memitem:a98b72f40418749e1b7868fddb62460e4" id="r_a98b72f40418749e1b7868fddb62460e4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a98b72f40418749e1b7868fddb62460e4">PN532_EXCHANGE_STATUS_OK</a>&#160;&#160;&#160;(0x00U)</td></tr>
 <tr class="memitem:aa9dc7c2bd201bf52f47bda7bf3124a8f" id="r_aa9dc7c2bd201bf52f47bda7bf3124a8f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9dc7c2bd201bf52f47bda7bf3124a8f">PN532_FRAME_HDR_LEN</a>&#160;&#160;&#160;(5U)</td></tr>
 <tr class="memitem:a687d24d36298e46cb11b0787bc65b817" id="r_a687d24d36298e46cb11b0787bc65b817"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a687d24d36298e46cb11b0787bc65b817">PN532_FRAME_TAIL_LEN</a>&#160;&#160;&#160;(2U)</td></tr>
+<tr class="memitem:a397df1eb3618c5d9c726ec5f707fb5bb" id="r_a397df1eb3618c5d9c726ec5f707fb5bb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a397df1eb3618c5d9c726ec5f707fb5bb">PN532_FRAME_LCS_OFFSET</a>&#160;&#160;&#160;(4U)</td></tr>
 <tr class="memitem:a8a3fb54f911eaf1039e48a6a82e3b5f1" id="r_a8a3fb54f911eaf1039e48a6a82e3b5f1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a3fb54f911eaf1039e48a6a82e3b5f1">PN532_EXT_FRAME_INDICATOR</a>&#160;&#160;&#160;(0xFFU)</td></tr>
 <tr class="memitem:af688aa138bb869672f0a718a11ba7a4b" id="r_af688aa138bb869672f0a718a11ba7a4b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af688aa138bb869672f0a718a11ba7a4b">PN532_EXT_FRAME_HDR_LEN</a>&#160;&#160;&#160;(8U)</td></tr>
 <tr class="memitem:ada576c459f39ee817947c1ccdc4608b7" id="r_ada576c459f39ee817947c1ccdc4608b7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada576c459f39ee817947c1ccdc4608b7">PN532_EXT_FRAME_LENHI_OFFSET</a>&#160;&#160;&#160;(5U)</td></tr>
 <tr class="memitem:a6d2f0cfdb7121493f7c3170f9a7ae853" id="r_a6d2f0cfdb7121493f7c3170f9a7ae853"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d2f0cfdb7121493f7c3170f9a7ae853">PN532_EXT_FRAME_LENLO_OFFSET</a>&#160;&#160;&#160;(6U)</td></tr>
+<tr class="memitem:a49b48478f4c747e3740096565ae8d099" id="r_a49b48478f4c747e3740096565ae8d099"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49b48478f4c747e3740096565ae8d099">PN532_EXT_FRAME_LCS_OFFSET</a>&#160;&#160;&#160;(7U)</td></tr>
 <tr class="memitem:ab4efc56bb223dab2ff363b9f0067dd0b" id="r_ab4efc56bb223dab2ff363b9f0067dd0b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab4efc56bb223dab2ff363b9f0067dd0b">PN532_EXT_EXCHANGE_ERR_OFFSET</a>&#160;&#160;&#160;(10U)</td></tr>
 <tr class="memitem:a27f51434f74c281b21bb40bd70a59dcf" id="r_a27f51434f74c281b21bb40bd70a59dcf"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a27f51434f74c281b21bb40bd70a59dcf">PN532_EXT_EXCHANGE_DATA_OFFSET</a>&#160;&#160;&#160;(11U)</td></tr>
 <tr class="memitem:aa30c651654ba14c71274c3e709a74320" id="r_aa30c651654ba14c71274c3e709a74320"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa30c651654ba14c71274c3e709a74320">PN532_INRELEASE_CMD_LEN</a>&#160;&#160;&#160;(2U)</td></tr>
@@ -205,6 +207,8 @@ Functions</h2></td></tr>
 <tr class="memitem:aab2536caaba69adc8578ffda80db3fc0" id="r_aab2536caaba69adc8578ffda80db3fc0"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab2536caaba69adc8578ffda80db3fc0">pn532_rf_configuration</a> (<a class="el" href="structpn532__t.html">pn532_t</a> *dev, uint8_t cfg_item, const uint8_t *data, uint8_t data_len)</td></tr>
 <tr class="memdesc:aab2536caaba69adc8578ffda80db3fc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send an RFConfiguration command (0x32) for one CfgItem.  <br /></td></tr>
 <tr class="memitem:a949bd73c0a97c845238d14ebd0e3dc93" id="r_a949bd73c0a97c845238d14ebd0e3dc93"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a949bd73c0a97c845238d14ebd0e3dc93">pn532_buffer_equal</a> (const uint8_t *lhs, const uint8_t *rhs, uint8_t len)</td></tr>
+<tr class="memitem:a99a7ae3f5b837b024f3d7c6d5209e49d" id="r_a99a7ae3f5b837b024f3d7c6d5209e49d"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a99a7ae3f5b837b024f3d7c6d5209e49d">pn532_frame_checksums_ok</a> (const uint8_t *frame, uint16_t frame_len)</td></tr>
+<tr class="memdesc:a99a7ae3f5b837b024f3d7c6d5209e49d"><td class="mdescLeft">&#160;</td><td class="mdescRight">LEN/LCS and DCS of a received PN532 frame, normal or extended.  <br /></td></tr>
 <tr class="memitem:a718507e62c0f7ee1196fda65b2458390" id="r_a718507e62c0f7ee1196fda65b2458390"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a718507e62c0f7ee1196fda65b2458390">pn532_wakeup</a> (<a class="el" href="structpn532__t.html">pn532_t</a> *dev)</td></tr>
 <tr class="memitem:a0da2e51fee924a480c4088542980adda" id="r_a0da2e51fee924a480c4088542980adda"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0da2e51fee924a480c4088542980adda">pn532_recover</a> (<a class="el" href="structpn532__t.html">pn532_t</a> *dev)</td></tr>
 <tr class="memitem:a456b2f6dda3d4b255323a71d49c62a92" id="r_a456b2f6dda3d4b255323a71d49c62a92"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a456b2f6dda3d4b255323a71d49c62a92">spi_write_byte</a> (<a class="el" href="structpn532__t.html">pn532_t</a> *dev, uint8_t data)</td></tr>
@@ -257,7 +261,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00131">131</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00707">pn532_init_i2c()</a>, <a class="el" href="pn532_8c_source.html#l00647">pn532_init_spi()</a>, <a class="el" href="pn532_8c_source.html#l00854">pn532_recover()</a>, <a class="el" href="pn532_8c_source.html#l00380">read_data()</a>, <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>, <a class="el" href="pn532_8c_source.html#l00363">read_ready()</a>, and <a class="el" href="pn532_8c_source.html#l00434">write_command()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00765">pn532_init_i2c()</a>, <a class="el" href="pn532_8c_source.html#l00705">pn532_init_spi()</a>, <a class="el" href="pn532_8c_source.html#l00912">pn532_recover()</a>, <a class="el" href="pn532_8c_source.html#l00383">read_data()</a>, <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>, <a class="el" href="pn532_8c_source.html#l00366">read_ready()</a>, and <a class="el" href="pn532_8c_source.html#l00437">write_command()</a>.</p>
 
 </div>
 </div>
@@ -275,7 +279,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00130">130</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00707">pn532_init_i2c()</a>, <a class="el" href="pn532_8c_source.html#l00647">pn532_init_spi()</a>, <a class="el" href="pn532_8c_source.html#l00854">pn532_recover()</a>, <a class="el" href="pn532_8c_source.html#l00380">read_data()</a>, <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>, <a class="el" href="pn532_8c_source.html#l00363">read_ready()</a>, and <a class="el" href="pn532_8c_source.html#l00434">write_command()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00765">pn532_init_i2c()</a>, <a class="el" href="pn532_8c_source.html#l00705">pn532_init_spi()</a>, <a class="el" href="pn532_8c_source.html#l00912">pn532_recover()</a>, <a class="el" href="pn532_8c_source.html#l00383">read_data()</a>, <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>, <a class="el" href="pn532_8c_source.html#l00366">read_ready()</a>, and <a class="el" href="pn532_8c_source.html#l00437">write_command()</a>.</p>
 
 </div>
 </div>
@@ -293,7 +297,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00132">132</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00707">pn532_init_i2c()</a>, and <a class="el" href="pn532_8c_source.html#l00647">pn532_init_spi()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00765">pn532_init_i2c()</a>, and <a class="el" href="pn532_8c_source.html#l00705">pn532_init_spi()</a>.</p>
 
 </div>
 </div>
@@ -311,7 +315,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00144">144</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00410">check_ack()</a>, and <a class="el" href="pn532_8c_source.html#l00854">pn532_recover()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00413">check_ack()</a>, and <a class="el" href="pn532_8c_source.html#l00912">pn532_recover()</a>.</p>
 
 </div>
 </div>
@@ -329,7 +333,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00123">123</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>.</p>
 
 </div>
 </div>
@@ -347,7 +351,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00124">124</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00380">read_data()</a>, and <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00383">read_data()</a>, and <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>.</p>
 
 </div>
 </div>
@@ -365,7 +369,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00190">190</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00907">pn532_get_firmware_version()</a>, and <a class="el" href="pn532_8c_source.html#l00996">pn532_read_passive_target_id()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00553">pn532_frame_checksums_ok()</a>, <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>, and <a class="el" href="pn532_8c_source.html#l01058">pn532_read_passive_target_id()</a>.</p>
 
 </div>
 </div>
@@ -383,7 +387,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00121">121</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00907">pn532_get_firmware_version()</a>, <a class="el" href="pn532_8c_source.html#l00996">pn532_read_passive_target_id()</a>, <a class="el" href="pn532_8c_source.html#l01126">pn532_release_target()</a>, <a class="el" href="pn532_8c_source.html#l00950">pn532_rf_configuration()</a>, and <a class="el" href="pn532_8c_source.html#l00973">pn532_sam_config()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>, <a class="el" href="pn532_8c_source.html#l01058">pn532_read_passive_target_id()</a>, <a class="el" href="pn532_8c_source.html#l01194">pn532_release_target()</a>, <a class="el" href="pn532_8c_source.html#l01010">pn532_rf_configuration()</a>, and <a class="el" href="pn532_8c_source.html#l01034">pn532_sam_config()</a>.</p>
 
 </div>
 </div>
@@ -401,7 +405,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00117">117</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00647">pn532_init_spi()</a>, <a class="el" href="pn532_8c_source.html#l00854">pn532_recover()</a>, <a class="el" href="pn532_8c_source.html#l00380">read_data()</a>, <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>, <a class="el" href="pn532_8c_source.html#l00363">read_ready()</a>, and <a class="el" href="pn532_8c_source.html#l00434">write_command()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00705">pn532_init_spi()</a>, <a class="el" href="pn532_8c_source.html#l00912">pn532_recover()</a>, <a class="el" href="pn532_8c_source.html#l00383">read_data()</a>, <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>, <a class="el" href="pn532_8c_source.html#l00366">read_ready()</a>, and <a class="el" href="pn532_8c_source.html#l00437">write_command()</a>.</p>
 
 </div>
 </div>
@@ -419,7 +423,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00196">196</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>.</p>
 
 </div>
 </div>
@@ -437,7 +441,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00202">202</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>.</p>
 
 </div>
 </div>
@@ -455,7 +459,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00199">199</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>, and <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>, and <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>.</p>
 
 </div>
 </div>
@@ -473,7 +477,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00203">203</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>.</p>
 
 </div>
 </div>
@@ -491,7 +495,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00200">200</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>, and <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00553">pn532_frame_checksums_ok()</a>, <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>, and <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>.</p>
 
 </div>
 </div>
@@ -509,7 +513,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00201">201</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01126">pn532_release_target()</a>, and <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01194">pn532_release_target()</a>, and <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>.</p>
 
 </div>
 </div>
@@ -527,7 +531,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00204">204</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01126">pn532_release_target()</a>, and <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01194">pn532_release_target()</a>, and <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>.</p>
 
 </div>
 </div>
@@ -545,7 +549,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00197">197</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01126">pn532_release_target()</a>, and <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01194">pn532_release_target()</a>, and <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>.</p>
 
 </div>
 </div>
@@ -561,9 +565,9 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00220">220</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00222">222</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>.</p>
 
 </div>
 </div>
@@ -579,9 +583,9 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00219">219</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00221">221</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>.</p>
 
 </div>
 </div>
@@ -597,9 +601,9 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00216">216</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00217">217</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00553">pn532_frame_checksums_ok()</a>, and <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>.</p>
 
 </div>
 </div>
@@ -615,9 +619,27 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00215">215</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00216">216</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>, and <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00553">pn532_frame_checksums_ok()</a>, <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>, and <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>.</p>
+
+</div>
+</div>
+<a id="a49b48478f4c747e3740096565ae8d099" name="a49b48478f4c747e3740096565ae8d099"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49b48478f4c747e3740096565ae8d099">&#9670;&#160;</a></span>PN532_EXT_FRAME_LCS_OFFSET</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PN532_EXT_FRAME_LCS_OFFSET&#160;&#160;&#160;(7U)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00220">220</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00553">pn532_frame_checksums_ok()</a>.</p>
 
 </div>
 </div>
@@ -633,9 +655,9 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00217">217</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00218">218</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>, and <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00553">pn532_frame_checksums_ok()</a>, <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>, and <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>.</p>
 
 </div>
 </div>
@@ -651,9 +673,9 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00218">218</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00219">219</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>, and <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00553">pn532_frame_checksums_ok()</a>, <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>, and <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>.</p>
 
 </div>
 </div>
@@ -671,7 +693,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00157">157</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00907">pn532_get_firmware_version()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>.</p>
 
 </div>
 </div>
@@ -689,7 +711,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00159">159</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00907">pn532_get_firmware_version()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>.</p>
 
 </div>
 </div>
@@ -707,7 +729,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00158">158</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00907">pn532_get_firmware_version()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>.</p>
 
 </div>
 </div>
@@ -725,7 +747,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00062">62</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00907">pn532_get_firmware_version()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>.</p>
 
 </div>
 </div>
@@ -743,7 +765,25 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00208">208</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00553">pn532_frame_checksums_ok()</a>, and <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>.</p>
+
+</div>
+</div>
+<a id="a397df1eb3618c5d9c726ec5f707fb5bb" name="a397df1eb3618c5d9c726ec5f707fb5bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a397df1eb3618c5d9c726ec5f707fb5bb">&#9670;&#160;</a></span>PN532_FRAME_LCS_OFFSET</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PN532_FRAME_LCS_OFFSET&#160;&#160;&#160;(4U)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00210">210</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00553">pn532_frame_checksums_ok()</a>.</p>
 
 </div>
 </div>
@@ -761,7 +801,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00209">209</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>, and <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00553">pn532_frame_checksums_ok()</a>, <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>, and <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>.</p>
 
 </div>
 </div>
@@ -779,7 +819,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00151">151</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00434">write_command()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00437">write_command()</a>.</p>
 
 </div>
 </div>
@@ -797,7 +837,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00160">160</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00907">pn532_get_firmware_version()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>.</p>
 
 </div>
 </div>
@@ -815,7 +855,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00162">162</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00907">pn532_get_firmware_version()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>.</p>
 
 </div>
 </div>
@@ -833,7 +873,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00163">163</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00907">pn532_get_firmware_version()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>.</p>
 
 </div>
 </div>
@@ -851,7 +891,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00161">161</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00907">pn532_get_firmware_version()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>.</p>
 
 </div>
 </div>
@@ -869,7 +909,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00056">56</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00434">write_command()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00437">write_command()</a>.</p>
 
 </div>
 </div>
@@ -887,7 +927,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00111">111</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00380">read_data()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00383">read_data()</a>.</p>
 
 </div>
 </div>
@@ -905,7 +945,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00107">107</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00349">i2c_read_ready()</a>, <a class="el" href="pn532_8c_source.html#l00322">i2c_rx()</a>, and <a class="el" href="pn532_8c_source.html#l00334">i2c_tx()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00352">i2c_read_ready()</a>, <a class="el" href="pn532_8c_source.html#l00325">i2c_rx()</a>, and <a class="el" href="pn532_8c_source.html#l00337">i2c_tx()</a>.</p>
 
 </div>
 </div>
@@ -923,7 +963,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00109">109</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00434">write_command()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00437">write_command()</a>.</p>
 
 </div>
 </div>
@@ -941,7 +981,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00065">65</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>.</p>
 
 </div>
 </div>
@@ -959,7 +999,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00064">64</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00996">pn532_read_passive_target_id()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01058">pn532_read_passive_target_id()</a>.</p>
 
 </div>
 </div>
@@ -977,7 +1017,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00066">66</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01126">pn532_release_target()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01194">pn532_release_target()</a>.</p>
 
 </div>
 </div>
@@ -993,9 +1033,9 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00227">227</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00229">229</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01126">pn532_release_target()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01194">pn532_release_target()</a>.</p>
 
 </div>
 </div>
@@ -1011,9 +1051,9 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00228">228</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00230">230</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01126">pn532_release_target()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01194">pn532_release_target()</a>.</p>
 
 </div>
 </div>
@@ -1031,7 +1071,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00181">181</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00996">pn532_read_passive_target_id()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01058">pn532_read_passive_target_id()</a>.</p>
 
 </div>
 </div>
@@ -1049,7 +1089,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00185">185</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00996">pn532_read_passive_target_id()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01058">pn532_read_passive_target_id()</a>.</p>
 
 </div>
 </div>
@@ -1067,7 +1107,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00183">183</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00996">pn532_read_passive_target_id()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01058">pn532_read_passive_target_id()</a>.</p>
 
 </div>
 </div>
@@ -1085,7 +1125,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00184">184</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00996">pn532_read_passive_target_id()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01058">pn532_read_passive_target_id()</a>.</p>
 
 </div>
 </div>
@@ -1103,7 +1143,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00182">182</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00996">pn532_read_passive_target_id()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01058">pn532_read_passive_target_id()</a>.</p>
 
 </div>
 </div>
@@ -1121,7 +1161,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00187">187</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00996">pn532_read_passive_target_id()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01058">pn532_read_passive_target_id()</a>.</p>
 
 </div>
 </div>
@@ -1139,7 +1179,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00186">186</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00996">pn532_read_passive_target_id()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01058">pn532_read_passive_target_id()</a>.</p>
 
 </div>
 </div>
@@ -1157,7 +1197,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00189">189</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00996">pn532_read_passive_target_id()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01058">pn532_read_passive_target_id()</a>.</p>
 
 </div>
 </div>
@@ -1175,7 +1215,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00120">120</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00486">send_command_check_ack()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00489">send_command_check_ack()</a>.</p>
 
 </div>
 </div>
@@ -1193,7 +1233,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00055">55</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00434">write_command()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00437">write_command()</a>.</p>
 
 </div>
 </div>
@@ -1211,7 +1251,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00051">51</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00647">pn532_init_spi()</a>, and <a class="el" href="pn532_8c_source.html#l00434">write_command()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00705">pn532_init_spi()</a>, and <a class="el" href="pn532_8c_source.html#l00437">write_command()</a>.</p>
 
 </div>
 </div>
@@ -1227,9 +1267,9 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00255">255</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00258">258</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00996">pn532_read_passive_target_id()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01058">pn532_read_passive_target_id()</a>.</p>
 
 </div>
 </div>
@@ -1248,7 +1288,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00073">73</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00789">pn532_wakeup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00847">pn532_wakeup()</a>.</p>
 
 </div>
 </div>
@@ -1266,7 +1306,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00084">84</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00950">pn532_rf_configuration()</a>, and <a class="el" href="pn532_8c_source.html#l00789">pn532_wakeup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01010">pn532_rf_configuration()</a>, and <a class="el" href="pn532_8c_source.html#l00847">pn532_wakeup()</a>.</p>
 
 </div>
 </div>
@@ -1285,7 +1325,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00071">71</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00789">pn532_wakeup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00847">pn532_wakeup()</a>.</p>
 
 </div>
 </div>
@@ -1303,7 +1343,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00083">83</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00950">pn532_rf_configuration()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01010">pn532_rf_configuration()</a>.</p>
 
 </div>
 </div>
@@ -1321,7 +1361,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00082">82</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00950">pn532_rf_configuration()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01010">pn532_rf_configuration()</a>.</p>
 
 </div>
 </div>
@@ -1339,7 +1379,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00081">81</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00950">pn532_rf_configuration()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01010">pn532_rf_configuration()</a>.</p>
 
 </div>
 </div>
@@ -1358,7 +1398,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00074">74</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00789">pn532_wakeup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00847">pn532_wakeup()</a>.</p>
 
 </div>
 </div>
@@ -1376,7 +1416,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00079">79</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00789">pn532_wakeup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00847">pn532_wakeup()</a>.</p>
 
 </div>
 </div>
@@ -1395,7 +1435,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00075">75</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00789">pn532_wakeup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00847">pn532_wakeup()</a>.</p>
 
 </div>
 </div>
@@ -1414,7 +1454,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00070">70</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00789">pn532_wakeup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00847">pn532_wakeup()</a>.</p>
 
 </div>
 </div>
@@ -1432,7 +1472,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00067">67</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00950">pn532_rf_configuration()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01010">pn532_rf_configuration()</a>.</p>
 
 </div>
 </div>
@@ -1450,7 +1490,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00169">169</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00973">pn532_sam_config()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01034">pn532_sam_config()</a>.</p>
 
 </div>
 </div>
@@ -1468,7 +1508,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00173">173</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00973">pn532_sam_config()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01034">pn532_sam_config()</a>.</p>
 
 </div>
 </div>
@@ -1486,7 +1526,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00172">172</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00973">pn532_sam_config()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01034">pn532_sam_config()</a>.</p>
 
 </div>
 </div>
@@ -1504,7 +1544,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00171">171</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00973">pn532_sam_config()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01034">pn532_sam_config()</a>.</p>
 
 </div>
 </div>
@@ -1522,7 +1562,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00170">170</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00973">pn532_sam_config()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01034">pn532_sam_config()</a>.</p>
 
 </div>
 </div>
@@ -1540,7 +1580,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00174">174</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00973">pn532_sam_config()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01034">pn532_sam_config()</a>.</p>
 
 </div>
 </div>
@@ -1558,7 +1598,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00175">175</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00973">pn532_sam_config()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01034">pn532_sam_config()</a>.</p>
 
 </div>
 </div>
@@ -1576,7 +1616,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00063">63</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00973">pn532_sam_config()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01034">pn532_sam_config()</a>.</p>
 
 </div>
 </div>
@@ -1594,7 +1634,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00101">101</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00270">spi_read_byte()</a>, and <a class="el" href="pn532_8c_source.html#l00261">spi_write_byte()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00273">spi_read_byte()</a>, and <a class="el" href="pn532_8c_source.html#l00264">spi_write_byte()</a>.</p>
 
 </div>
 </div>
@@ -1612,7 +1652,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00097">97</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00647">pn532_init_spi()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00705">pn532_init_spi()</a>.</p>
 
 </div>
 </div>
@@ -1630,7 +1670,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00095">95</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00380">read_data()</a>, and <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00383">read_data()</a>, and <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>.</p>
 
 </div>
 </div>
@@ -1648,7 +1688,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00094">94</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00854">pn532_recover()</a>, and <a class="el" href="pn532_8c_source.html#l00434">write_command()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00912">pn532_recover()</a>, and <a class="el" href="pn532_8c_source.html#l00437">write_command()</a>.</p>
 
 </div>
 </div>
@@ -1666,7 +1706,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00098">98</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00647">pn532_init_spi()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00705">pn532_init_spi()</a>.</p>
 
 </div>
 </div>
@@ -1684,7 +1724,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00099">99</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00647">pn532_init_spi()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00705">pn532_init_spi()</a>.</p>
 
 </div>
 </div>
@@ -1702,7 +1742,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00100">100</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00647">pn532_init_spi()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00705">pn532_init_spi()</a>.</p>
 
 </div>
 </div>
@@ -1720,7 +1760,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00096">96</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00486">send_command_check_ack()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00489">send_command_check_ack()</a>.</p>
 
 </div>
 </div>
@@ -1738,7 +1778,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00093">93</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00363">read_ready()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00366">read_ready()</a>.</p>
 
 </div>
 </div>
@@ -1772,7 +1812,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00054">54</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00434">write_command()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00437">write_command()</a>.</p>
 
 </div>
 </div>
@@ -1790,7 +1830,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00119">119</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00854">pn532_recover()</a>, and <a class="el" href="pn532_8c_source.html#l00789">pn532_wakeup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00912">pn532_recover()</a>, and <a class="el" href="pn532_8c_source.html#l00847">pn532_wakeup()</a>.</p>
 
 </div>
 </div>
@@ -1808,7 +1848,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00138">138</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00647">pn532_init_spi()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00705">pn532_init_spi()</a>.</p>
 
 </div>
 </div>
@@ -1826,7 +1866,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00118">118</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00647">pn532_init_spi()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00705">pn532_init_spi()</a>.</p>
 
 </div>
 </div>
@@ -1854,11 +1894,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00410">410</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00413">413</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">References <a class="el" href="pn532_8c_source.html#l00234">pn532_ack</a>, <a class="el" href="pn532_8c_source.html#l00144">PN532_ACK_LEN</a>, <a class="el" href="pn532_8c_source.html#l00420">pn532_buffer_equal()</a>, and <a class="el" href="pn532_8c_source.html#l00380">read_data()</a>.</p>
+<p class="reference">References <a class="el" href="pn532_8c_source.html#l00236">pn532_ack</a>, <a class="el" href="pn532_8c_source.html#l00144">PN532_ACK_LEN</a>, <a class="el" href="pn532_8c_source.html#l00423">pn532_buffer_equal()</a>, and <a class="el" href="pn532_8c_source.html#l00383">read_data()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00486">send_command_check_ack()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00489">send_command_check_ack()</a>.</p>
 
 </div>
 </div>
@@ -1885,11 +1925,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00349">349</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00352">352</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
 <p class="reference">References <a class="el" href="pn532_8h_source.html#l00150">pn532_t::i2c_dev</a>, and <a class="el" href="pn532_8c_source.html#l00107">PN532_I2C_TIMEOUT_MS</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00363">read_ready()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00366">read_ready()</a>.</p>
 
 </div>
 </div>
@@ -1916,11 +1956,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00300">300</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00303">303</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">References <a class="el" href="pn532_8h_source.html#l00149">pn532_t::i2c_bus</a>, <a class="el" href="pn532_8h_source.html#l00150">pn532_t::i2c_dev</a>, <a class="el" href="pn532_8c_source.html#l00025">PN532_LOG_TAG</a>, <a class="el" href="pn532_8c_source.html#l00290">s_bus_cfg</a>, and <a class="el" href="pn532_8c_source.html#l00291">s_dev_cfg</a>.</p>
+<p class="reference">References <a class="el" href="pn532_8h_source.html#l00149">pn532_t::i2c_bus</a>, <a class="el" href="pn532_8h_source.html#l00150">pn532_t::i2c_dev</a>, <a class="el" href="pn532_8c_source.html#l00025">PN532_LOG_TAG</a>, <a class="el" href="pn532_8c_source.html#l00293">s_bus_cfg</a>, and <a class="el" href="pn532_8c_source.html#l00294">s_dev_cfg</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00322">i2c_rx()</a>, <a class="el" href="pn532_8c_source.html#l00334">i2c_tx()</a>, and <a class="el" href="pn532_8c_source.html#l00854">pn532_recover()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00325">i2c_rx()</a>, <a class="el" href="pn532_8c_source.html#l00337">i2c_tx()</a>, and <a class="el" href="pn532_8c_source.html#l00912">pn532_recover()</a>.</p>
 
 </div>
 </div>
@@ -1956,11 +1996,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00322">322</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00325">325</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">References <a class="el" href="pn532_8h_source.html#l00150">pn532_t::i2c_dev</a>, <a class="el" href="pn532_8c_source.html#l00300">i2c_reopen()</a>, and <a class="el" href="pn532_8c_source.html#l00107">PN532_I2C_TIMEOUT_MS</a>.</p>
+<p class="reference">References <a class="el" href="pn532_8h_source.html#l00150">pn532_t::i2c_dev</a>, <a class="el" href="pn532_8c_source.html#l00303">i2c_reopen()</a>, and <a class="el" href="pn532_8c_source.html#l00107">PN532_I2C_TIMEOUT_MS</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00380">read_data()</a>, and <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00383">read_data()</a>, and <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>.</p>
 
 </div>
 </div>
@@ -1996,11 +2036,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00334">334</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00337">337</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">References <a class="el" href="pn532_8h_source.html#l00150">pn532_t::i2c_dev</a>, <a class="el" href="pn532_8c_source.html#l00300">i2c_reopen()</a>, and <a class="el" href="pn532_8c_source.html#l00107">PN532_I2C_TIMEOUT_MS</a>.</p>
+<p class="reference">References <a class="el" href="pn532_8h_source.html#l00150">pn532_t::i2c_dev</a>, <a class="el" href="pn532_8c_source.html#l00303">i2c_reopen()</a>, and <a class="el" href="pn532_8c_source.html#l00107">PN532_I2C_TIMEOUT_MS</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00854">pn532_recover()</a>, and <a class="el" href="pn532_8c_source.html#l00434">write_command()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00912">pn532_recover()</a>, and <a class="el" href="pn532_8c_source.html#l00437">write_command()</a>.</p>
 
 </div>
 </div>
@@ -2036,9 +2076,46 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00420">420</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00423">423</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00410">check_ack()</a>, and <a class="el" href="pn532_8c_source.html#l00907">pn532_get_firmware_version()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00413">check_ack()</a>, and <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>.</p>
+
+</div>
+</div>
+<a id="a99a7ae3f5b837b024f3d7c6d5209e49d" name="a99a7ae3f5b837b024f3d7c6d5209e49d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99a7ae3f5b837b024f3d7c6d5209e49d">&#9670;&#160;</a></span>pn532_frame_checksums_ok()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool pn532_frame_checksums_ok </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>frame</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>frame_len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>LEN/LCS and DCS of a received PN532 frame, normal or extended. </p>
+
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00553">553</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+
+<p class="reference">References <a class="el" href="pn532_8c_source.html#l00190">PN532_BYTE_SHIFT_BITS</a>, <a class="el" href="pn532_8c_source.html#l00200">PN532_EXCHANGE_LEN_OFFSET</a>, <a class="el" href="pn532_8c_source.html#l00217">PN532_EXT_FRAME_HDR_LEN</a>, <a class="el" href="pn532_8c_source.html#l00216">PN532_EXT_FRAME_INDICATOR</a>, <a class="el" href="pn532_8c_source.html#l00220">PN532_EXT_FRAME_LCS_OFFSET</a>, <a class="el" href="pn532_8c_source.html#l00218">PN532_EXT_FRAME_LENHI_OFFSET</a>, <a class="el" href="pn532_8c_source.html#l00219">PN532_EXT_FRAME_LENLO_OFFSET</a>, <a class="el" href="pn532_8c_source.html#l00208">PN532_FRAME_HDR_LEN</a>, <a class="el" href="pn532_8c_source.html#l00210">PN532_FRAME_LCS_OFFSET</a>, and <a class="el" href="pn532_8c_source.html#l00209">PN532_FRAME_TAIL_LEN</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>, <a class="el" href="pn532_8c_source.html#l01058">pn532_read_passive_target_id()</a>, <a class="el" href="pn532_8c_source.html#l01194">pn532_release_target()</a>, <a class="el" href="pn532_8c_source.html#l01010">pn532_rf_configuration()</a>, <a class="el" href="pn532_8c_source.html#l01034">pn532_sam_config()</a>, and <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>.</p>
 
 </div>
 </div>
@@ -2069,11 +2146,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00707">707</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00765">765</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">References <a class="el" href="pn532_8c_source.html#l00131">GPIO_LEVEL_HIGH</a>, <a class="el" href="pn532_8c_source.html#l00130">GPIO_LEVEL_LOW</a>, <a class="el" href="pn532_8c_source.html#l00132">GPIO_PIN_BITMASK_BASE</a>, <a class="el" href="pn532_8h_source.html#l00149">pn532_t::i2c_bus</a>, <a class="el" href="pn532_8h_source.html#l00128">pn532_config_t::i2c_clock_hz</a>, <a class="el" href="pn532_8h_source.html#l00150">pn532_t::i2c_dev</a>, <a class="el" href="pn532_8h_source.html#l00123">pn532_config_t::i2c_port</a>, <a class="el" href="pn532_8h_source.html#l00126">pn532_config_t::pin_irq</a>, <a class="el" href="pn532_8h_source.html#l00151">pn532_t::pin_irq</a>, <a class="el" href="pn532_8h_source.html#l00127">pn532_config_t::pin_rst</a>, <a class="el" href="pn532_8h_source.html#l00152">pn532_t::pin_rst</a>, <a class="el" href="pn532_8h_source.html#l00125">pn532_config_t::pin_scl</a>, <a class="el" href="pn532_8h_source.html#l00124">pn532_config_t::pin_sda</a>, <a class="el" href="pn532_8h_source.html#l00063">PN532_I2C_ADDRESS</a>, <a class="el" href="pn532_8c_source.html#l00025">PN532_LOG_TAG</a>, <a class="el" href="pn532_8c_source.html#l00290">s_bus_cfg</a>, and <a class="el" href="pn532_8c_source.html#l00291">s_dev_cfg</a>.</p>
+<p class="reference">References <a class="el" href="pn532_8c_source.html#l00131">GPIO_LEVEL_HIGH</a>, <a class="el" href="pn532_8c_source.html#l00130">GPIO_LEVEL_LOW</a>, <a class="el" href="pn532_8c_source.html#l00132">GPIO_PIN_BITMASK_BASE</a>, <a class="el" href="pn532_8h_source.html#l00149">pn532_t::i2c_bus</a>, <a class="el" href="pn532_8h_source.html#l00128">pn532_config_t::i2c_clock_hz</a>, <a class="el" href="pn532_8h_source.html#l00150">pn532_t::i2c_dev</a>, <a class="el" href="pn532_8h_source.html#l00123">pn532_config_t::i2c_port</a>, <a class="el" href="pn532_8h_source.html#l00126">pn532_config_t::pin_irq</a>, <a class="el" href="pn532_8h_source.html#l00151">pn532_t::pin_irq</a>, <a class="el" href="pn532_8h_source.html#l00127">pn532_config_t::pin_rst</a>, <a class="el" href="pn532_8h_source.html#l00152">pn532_t::pin_rst</a>, <a class="el" href="pn532_8h_source.html#l00125">pn532_config_t::pin_scl</a>, <a class="el" href="pn532_8h_source.html#l00124">pn532_config_t::pin_sda</a>, <a class="el" href="pn532_8h_source.html#l00063">PN532_I2C_ADDRESS</a>, <a class="el" href="pn532_8c_source.html#l00025">PN532_LOG_TAG</a>, <a class="el" href="pn532_8c_source.html#l00293">s_bus_cfg</a>, and <a class="el" href="pn532_8c_source.html#l00294">s_dev_cfg</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00884">pn532_init()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00942">pn532_init()</a>.</p>
 
 </div>
 </div>
@@ -2104,11 +2181,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00647">647</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00705">705</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">References <a class="el" href="pn532_8c_source.html#l00131">GPIO_LEVEL_HIGH</a>, <a class="el" href="pn532_8c_source.html#l00130">GPIO_LEVEL_LOW</a>, <a class="el" href="pn532_8c_source.html#l00132">GPIO_PIN_BITMASK_BASE</a>, <a class="el" href="pn532_8h_source.html#l00119">pn532_config_t::pin_cs</a>, <a class="el" href="pn532_8h_source.html#l00146">pn532_t::pin_cs</a>, <a class="el" href="pn532_8h_source.html#l00117">pn532_config_t::pin_miso</a>, <a class="el" href="pn532_8h_source.html#l00116">pn532_config_t::pin_mosi</a>, <a class="el" href="pn532_8h_source.html#l00118">pn532_config_t::pin_sclk</a>, <a class="el" href="pn532_8c_source.html#l00117">PN532_CS_TOGGLE_DELAY_MS</a>, <a class="el" href="pn532_8c_source.html#l00051">PN532_PREAMBLE</a>, <a class="el" href="pn532_8c_source.html#l00097">PN532_SPI_CLOCK_HZ</a>, <a class="el" href="pn532_8c_source.html#l00098">PN532_SPI_MODE</a>, <a class="el" href="pn532_8c_source.html#l00099">PN532_SPI_NO_PIN</a>, <a class="el" href="pn532_8c_source.html#l00100">PN532_SPI_QUEUE_SIZE</a>, <a class="el" href="pn532_8c_source.html#l00138">PN532_WAKEUP_BYTE</a>, <a class="el" href="pn532_8c_source.html#l00118">PN532_WAKEUP_DELAY_MS</a>, <a class="el" href="pn532_8h_source.html#l00120">pn532_config_t::skip_bus_init</a>, <a class="el" href="pn532_8h_source.html#l00145">pn532_t::spi</a>, <a class="el" href="pn532_8h_source.html#l00115">pn532_config_t::spi_host</a>, and <a class="el" href="pn532_8c_source.html#l00261">spi_write_byte()</a>.</p>
+<p class="reference">References <a class="el" href="pn532_8c_source.html#l00131">GPIO_LEVEL_HIGH</a>, <a class="el" href="pn532_8c_source.html#l00130">GPIO_LEVEL_LOW</a>, <a class="el" href="pn532_8c_source.html#l00132">GPIO_PIN_BITMASK_BASE</a>, <a class="el" href="pn532_8h_source.html#l00119">pn532_config_t::pin_cs</a>, <a class="el" href="pn532_8h_source.html#l00146">pn532_t::pin_cs</a>, <a class="el" href="pn532_8h_source.html#l00117">pn532_config_t::pin_miso</a>, <a class="el" href="pn532_8h_source.html#l00116">pn532_config_t::pin_mosi</a>, <a class="el" href="pn532_8h_source.html#l00118">pn532_config_t::pin_sclk</a>, <a class="el" href="pn532_8c_source.html#l00117">PN532_CS_TOGGLE_DELAY_MS</a>, <a class="el" href="pn532_8c_source.html#l00051">PN532_PREAMBLE</a>, <a class="el" href="pn532_8c_source.html#l00097">PN532_SPI_CLOCK_HZ</a>, <a class="el" href="pn532_8c_source.html#l00098">PN532_SPI_MODE</a>, <a class="el" href="pn532_8c_source.html#l00099">PN532_SPI_NO_PIN</a>, <a class="el" href="pn532_8c_source.html#l00100">PN532_SPI_QUEUE_SIZE</a>, <a class="el" href="pn532_8c_source.html#l00138">PN532_WAKEUP_BYTE</a>, <a class="el" href="pn532_8c_source.html#l00118">PN532_WAKEUP_DELAY_MS</a>, <a class="el" href="pn532_8h_source.html#l00120">pn532_config_t::skip_bus_init</a>, <a class="el" href="pn532_8h_source.html#l00145">pn532_t::spi</a>, <a class="el" href="pn532_8h_source.html#l00115">pn532_config_t::spi_host</a>, and <a class="el" href="pn532_8c_source.html#l00264">spi_write_byte()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00884">pn532_init()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00942">pn532_init()</a>.</p>
 
 </div>
 </div>
@@ -2135,11 +2212,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00854">854</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00912">912</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">References <a class="el" href="pn532_8h_source.html#l00155">pn532_t::fail_count</a>, <a class="el" href="pn532_8c_source.html#l00131">GPIO_LEVEL_HIGH</a>, <a class="el" href="pn532_8c_source.html#l00130">GPIO_LEVEL_LOW</a>, <a class="el" href="pn532_8c_source.html#l00300">i2c_reopen()</a>, <a class="el" href="pn532_8c_source.html#l00334">i2c_tx()</a>, <a class="el" href="pn532_8h_source.html#l00146">pn532_t::pin_cs</a>, <a class="el" href="pn532_8c_source.html#l00234">pn532_ack</a>, <a class="el" href="pn532_8c_source.html#l00144">PN532_ACK_LEN</a>, <a class="el" href="pn532_8c_source.html#l00117">PN532_CS_TOGGLE_DELAY_MS</a>, <a class="el" href="pn532_8c_source.html#l00025">PN532_LOG_TAG</a>, <a class="el" href="pn532_8c_source.html#l00094">PN532_SPI_DATAWRITE</a>, <a class="el" href="pn532_8c_source.html#l00119">PN532_SYNC_DELAY_MS</a>, <a class="el" href="pn532_8h_source.html#l00078">PN532_TRANSPORT_I2C</a>, <a class="el" href="pn532_8c_source.html#l00789">pn532_wakeup()</a>, <a class="el" href="pn532_8c_source.html#l00261">spi_write_byte()</a>, and <a class="el" href="pn532_8h_source.html#l00142">pn532_t::transport</a>.</p>
+<p class="reference">References <a class="el" href="pn532_8h_source.html#l00155">pn532_t::fail_count</a>, <a class="el" href="pn532_8c_source.html#l00131">GPIO_LEVEL_HIGH</a>, <a class="el" href="pn532_8c_source.html#l00130">GPIO_LEVEL_LOW</a>, <a class="el" href="pn532_8c_source.html#l00303">i2c_reopen()</a>, <a class="el" href="pn532_8c_source.html#l00337">i2c_tx()</a>, <a class="el" href="pn532_8h_source.html#l00146">pn532_t::pin_cs</a>, <a class="el" href="pn532_8c_source.html#l00236">pn532_ack</a>, <a class="el" href="pn532_8c_source.html#l00144">PN532_ACK_LEN</a>, <a class="el" href="pn532_8c_source.html#l00117">PN532_CS_TOGGLE_DELAY_MS</a>, <a class="el" href="pn532_8c_source.html#l00025">PN532_LOG_TAG</a>, <a class="el" href="pn532_8c_source.html#l00094">PN532_SPI_DATAWRITE</a>, <a class="el" href="pn532_8c_source.html#l00119">PN532_SYNC_DELAY_MS</a>, <a class="el" href="pn532_8h_source.html#l00078">PN532_TRANSPORT_I2C</a>, <a class="el" href="pn532_8c_source.html#l00847">pn532_wakeup()</a>, <a class="el" href="pn532_8c_source.html#l00264">spi_write_byte()</a>, and <a class="el" href="pn532_8h_source.html#l00142">pn532_t::transport</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00996">pn532_read_passive_target_id()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01058">pn532_read_passive_target_id()</a>.</p>
 
 </div>
 </div>
@@ -2192,11 +2269,11 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true when the PN532 acknowledged and echoed 0x33. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00950">950</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l01010">1010</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">References <a class="el" href="pn532_8c_source.html#l00121">PN532_CMD_TIMEOUT_MS</a>, <a class="el" href="pn532_8c_source.html#l00084">PN532_RFCFG_MAX_DATA</a>, <a class="el" href="pn532_8c_source.html#l00083">PN532_RFCFG_RESP_CODE</a>, <a class="el" href="pn532_8c_source.html#l00082">PN532_RFCFG_RESP_CODE_OFF</a>, <a class="el" href="pn532_8c_source.html#l00081">PN532_RFCFG_RESP_LEN</a>, <a class="el" href="pn532_8c_source.html#l00067">PN532_RFCONFIGURATION</a>, <a class="el" href="pn532_8c_source.html#l00036">pn532_safe_memcpy()</a>, <a class="el" href="pn532_8c_source.html#l00380">read_data()</a>, and <a class="el" href="pn532_8c_source.html#l00486">send_command_check_ack()</a>.</p>
+<p class="reference">References <a class="el" href="pn532_8c_source.html#l00121">PN532_CMD_TIMEOUT_MS</a>, <a class="el" href="pn532_8c_source.html#l00553">pn532_frame_checksums_ok()</a>, <a class="el" href="pn532_8c_source.html#l00084">PN532_RFCFG_MAX_DATA</a>, <a class="el" href="pn532_8c_source.html#l00083">PN532_RFCFG_RESP_CODE</a>, <a class="el" href="pn532_8c_source.html#l00082">PN532_RFCFG_RESP_CODE_OFF</a>, <a class="el" href="pn532_8c_source.html#l00081">PN532_RFCFG_RESP_LEN</a>, <a class="el" href="pn532_8c_source.html#l00067">PN532_RFCONFIGURATION</a>, <a class="el" href="pn532_8c_source.html#l00036">pn532_safe_memcpy()</a>, <a class="el" href="pn532_8c_source.html#l00383">read_data()</a>, and <a class="el" href="pn532_8c_source.html#l00489">send_command_check_ack()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00789">pn532_wakeup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00847">pn532_wakeup()</a>.</p>
 
 </div>
 </div>
@@ -2239,7 +2316,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00036">36</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00950">pn532_rf_configuration()</a>, <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>, <a class="el" href="pn532_8c_source.html#l00380">read_data()</a>, and <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01010">pn532_rf_configuration()</a>, <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>, <a class="el" href="pn532_8c_source.html#l00383">read_data()</a>, and <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>.</p>
 
 </div>
 </div>
@@ -2266,11 +2343,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00789">789</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00847">847</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">References <a class="el" href="pn532_8c_source.html#l00907">pn532_get_firmware_version()</a>, <a class="el" href="pn532_8c_source.html#l00025">PN532_LOG_TAG</a>, <a class="el" href="pn532_8c_source.html#l00950">pn532_rf_configuration()</a>, <a class="el" href="pn532_8c_source.html#l00073">PN532_RFCFG_FIELD_ON</a>, <a class="el" href="pn532_8c_source.html#l00084">PN532_RFCFG_MAX_DATA</a>, <a class="el" href="pn532_8c_source.html#l00071">PN532_RFCFG_MAX_RETRIES</a>, <a class="el" href="pn532_8c_source.html#l00074">PN532_RFCFG_RETRY_ATR</a>, <a class="el" href="pn532_8c_source.html#l00079">PN532_RFCFG_RETRY_PASSIVE</a>, <a class="el" href="pn532_8c_source.html#l00075">PN532_RFCFG_RETRY_PSL</a>, <a class="el" href="pn532_8c_source.html#l00070">PN532_RFCFG_RF_FIELD</a>, <a class="el" href="pn532_8c_source.html#l00973">pn532_sam_config()</a>, <a class="el" href="pn532_8c_source.html#l00119">PN532_SYNC_DELAY_MS</a>, <a class="el" href="pn532_8h_source.html#l00078">PN532_TRANSPORT_I2C</a>, and <a class="el" href="pn532_8h_source.html#l00142">pn532_t::transport</a>.</p>
+<p class="reference">References <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>, <a class="el" href="pn532_8c_source.html#l00025">PN532_LOG_TAG</a>, <a class="el" href="pn532_8c_source.html#l01010">pn532_rf_configuration()</a>, <a class="el" href="pn532_8c_source.html#l00073">PN532_RFCFG_FIELD_ON</a>, <a class="el" href="pn532_8c_source.html#l00084">PN532_RFCFG_MAX_DATA</a>, <a class="el" href="pn532_8c_source.html#l00071">PN532_RFCFG_MAX_RETRIES</a>, <a class="el" href="pn532_8c_source.html#l00074">PN532_RFCFG_RETRY_ATR</a>, <a class="el" href="pn532_8c_source.html#l00079">PN532_RFCFG_RETRY_PASSIVE</a>, <a class="el" href="pn532_8c_source.html#l00075">PN532_RFCFG_RETRY_PSL</a>, <a class="el" href="pn532_8c_source.html#l00070">PN532_RFCFG_RF_FIELD</a>, <a class="el" href="pn532_8c_source.html#l01034">pn532_sam_config()</a>, <a class="el" href="pn532_8c_source.html#l00119">PN532_SYNC_DELAY_MS</a>, <a class="el" href="pn532_8h_source.html#l00078">PN532_TRANSPORT_I2C</a>, and <a class="el" href="pn532_8h_source.html#l00142">pn532_t::transport</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00884">pn532_init()</a>, and <a class="el" href="pn532_8c_source.html#l00854">pn532_recover()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00942">pn532_init()</a>, and <a class="el" href="pn532_8c_source.html#l00912">pn532_recover()</a>.</p>
 
 </div>
 </div>
@@ -2306,11 +2383,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00380">380</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00383">383</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">References <a class="el" href="pn532_8c_source.html#l00131">GPIO_LEVEL_HIGH</a>, <a class="el" href="pn532_8c_source.html#l00130">GPIO_LEVEL_LOW</a>, <a class="el" href="pn532_8c_source.html#l00322">i2c_rx()</a>, <a class="el" href="pn532_8h_source.html#l00146">pn532_t::pin_cs</a>, <a class="el" href="pn532_8c_source.html#l00124">PN532_BYTE_DELAY_MS</a>, <a class="el" href="pn532_8c_source.html#l00117">PN532_CS_TOGGLE_DELAY_MS</a>, <a class="el" href="pn532_8c_source.html#l00111">PN532_I2C_RX_MAX</a>, <a class="el" href="pn532_8c_source.html#l00036">pn532_safe_memcpy()</a>, <a class="el" href="pn532_8c_source.html#l00095">PN532_SPI_DATAREAD</a>, <a class="el" href="pn532_8h_source.html#l00078">PN532_TRANSPORT_I2C</a>, <a class="el" href="pn532_8c_source.html#l00270">spi_read_byte()</a>, <a class="el" href="pn532_8c_source.html#l00261">spi_write_byte()</a>, and <a class="el" href="pn532_8h_source.html#l00142">pn532_t::transport</a>.</p>
+<p class="reference">References <a class="el" href="pn532_8c_source.html#l00131">GPIO_LEVEL_HIGH</a>, <a class="el" href="pn532_8c_source.html#l00130">GPIO_LEVEL_LOW</a>, <a class="el" href="pn532_8c_source.html#l00325">i2c_rx()</a>, <a class="el" href="pn532_8h_source.html#l00146">pn532_t::pin_cs</a>, <a class="el" href="pn532_8c_source.html#l00124">PN532_BYTE_DELAY_MS</a>, <a class="el" href="pn532_8c_source.html#l00117">PN532_CS_TOGGLE_DELAY_MS</a>, <a class="el" href="pn532_8c_source.html#l00111">PN532_I2C_RX_MAX</a>, <a class="el" href="pn532_8c_source.html#l00036">pn532_safe_memcpy()</a>, <a class="el" href="pn532_8c_source.html#l00095">PN532_SPI_DATAREAD</a>, <a class="el" href="pn532_8h_source.html#l00078">PN532_TRANSPORT_I2C</a>, <a class="el" href="pn532_8c_source.html#l00273">spi_read_byte()</a>, <a class="el" href="pn532_8c_source.html#l00264">spi_write_byte()</a>, and <a class="el" href="pn532_8h_source.html#l00142">pn532_t::transport</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00410">check_ack()</a>, <a class="el" href="pn532_8c_source.html#l00907">pn532_get_firmware_version()</a>, <a class="el" href="pn532_8c_source.html#l00996">pn532_read_passive_target_id()</a>, <a class="el" href="pn532_8c_source.html#l01126">pn532_release_target()</a>, <a class="el" href="pn532_8c_source.html#l00950">pn532_rf_configuration()</a>, and <a class="el" href="pn532_8c_source.html#l00973">pn532_sam_config()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00413">check_ack()</a>, <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>, <a class="el" href="pn532_8c_source.html#l01058">pn532_read_passive_target_id()</a>, <a class="el" href="pn532_8c_source.html#l01194">pn532_release_target()</a>, <a class="el" href="pn532_8c_source.html#l01010">pn532_rf_configuration()</a>, and <a class="el" href="pn532_8c_source.html#l01034">pn532_sam_config()</a>.</p>
 
 </div>
 </div>
@@ -2346,11 +2423,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00554">554</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00612">612</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">References <a class="el" href="pn532_8c_source.html#l00131">GPIO_LEVEL_HIGH</a>, <a class="el" href="pn532_8c_source.html#l00130">GPIO_LEVEL_LOW</a>, <a class="el" href="pn532_8c_source.html#l00322">i2c_rx()</a>, <a class="el" href="pn532_8h_source.html#l00146">pn532_t::pin_cs</a>, <a class="el" href="pn532_8c_source.html#l00124">PN532_BYTE_DELAY_MS</a>, <a class="el" href="pn532_8c_source.html#l00117">PN532_CS_TOGGLE_DELAY_MS</a>, <a class="el" href="pn532_8c_source.html#l00199">PN532_EXCHANGE_FRAME_MAX</a>, <a class="el" href="pn532_8c_source.html#l00200">PN532_EXCHANGE_LEN_OFFSET</a>, <a class="el" href="pn532_8c_source.html#l00216">PN532_EXT_FRAME_HDR_LEN</a>, <a class="el" href="pn532_8c_source.html#l00215">PN532_EXT_FRAME_INDICATOR</a>, <a class="el" href="pn532_8c_source.html#l00217">PN532_EXT_FRAME_LENHI_OFFSET</a>, <a class="el" href="pn532_8c_source.html#l00218">PN532_EXT_FRAME_LENLO_OFFSET</a>, <a class="el" href="pn532_8c_source.html#l00208">PN532_FRAME_HDR_LEN</a>, <a class="el" href="pn532_8c_source.html#l00209">PN532_FRAME_TAIL_LEN</a>, <a class="el" href="pn532_8c_source.html#l00036">pn532_safe_memcpy()</a>, <a class="el" href="pn532_8c_source.html#l00095">PN532_SPI_DATAREAD</a>, <a class="el" href="pn532_8h_source.html#l00078">PN532_TRANSPORT_I2C</a>, <a class="el" href="pn532_8c_source.html#l00270">spi_read_byte()</a>, <a class="el" href="pn532_8c_source.html#l00261">spi_write_byte()</a>, and <a class="el" href="pn532_8h_source.html#l00142">pn532_t::transport</a>.</p>
+<p class="reference">References <a class="el" href="pn532_8c_source.html#l00131">GPIO_LEVEL_HIGH</a>, <a class="el" href="pn532_8c_source.html#l00130">GPIO_LEVEL_LOW</a>, <a class="el" href="pn532_8c_source.html#l00325">i2c_rx()</a>, <a class="el" href="pn532_8h_source.html#l00146">pn532_t::pin_cs</a>, <a class="el" href="pn532_8c_source.html#l00124">PN532_BYTE_DELAY_MS</a>, <a class="el" href="pn532_8c_source.html#l00117">PN532_CS_TOGGLE_DELAY_MS</a>, <a class="el" href="pn532_8c_source.html#l00199">PN532_EXCHANGE_FRAME_MAX</a>, <a class="el" href="pn532_8c_source.html#l00200">PN532_EXCHANGE_LEN_OFFSET</a>, <a class="el" href="pn532_8c_source.html#l00217">PN532_EXT_FRAME_HDR_LEN</a>, <a class="el" href="pn532_8c_source.html#l00216">PN532_EXT_FRAME_INDICATOR</a>, <a class="el" href="pn532_8c_source.html#l00218">PN532_EXT_FRAME_LENHI_OFFSET</a>, <a class="el" href="pn532_8c_source.html#l00219">PN532_EXT_FRAME_LENLO_OFFSET</a>, <a class="el" href="pn532_8c_source.html#l00208">PN532_FRAME_HDR_LEN</a>, <a class="el" href="pn532_8c_source.html#l00209">PN532_FRAME_TAIL_LEN</a>, <a class="el" href="pn532_8c_source.html#l00036">pn532_safe_memcpy()</a>, <a class="el" href="pn532_8c_source.html#l00095">PN532_SPI_DATAREAD</a>, <a class="el" href="pn532_8h_source.html#l00078">PN532_TRANSPORT_I2C</a>, <a class="el" href="pn532_8c_source.html#l00273">spi_read_byte()</a>, <a class="el" href="pn532_8c_source.html#l00264">spi_write_byte()</a>, and <a class="el" href="pn532_8h_source.html#l00142">pn532_t::transport</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>.</p>
 
 </div>
 </div>
@@ -2377,11 +2454,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00363">363</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00366">366</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">References <a class="el" href="pn532_8c_source.html#l00131">GPIO_LEVEL_HIGH</a>, <a class="el" href="pn532_8c_source.html#l00130">GPIO_LEVEL_LOW</a>, <a class="el" href="pn532_8c_source.html#l00349">i2c_read_ready()</a>, <a class="el" href="pn532_8h_source.html#l00146">pn532_t::pin_cs</a>, <a class="el" href="pn532_8c_source.html#l00117">PN532_CS_TOGGLE_DELAY_MS</a>, <a class="el" href="pn532_8c_source.html#l00093">PN532_SPI_STATREAD</a>, <a class="el" href="pn532_8h_source.html#l00078">PN532_TRANSPORT_I2C</a>, <a class="el" href="pn532_8c_source.html#l00270">spi_read_byte()</a>, <a class="el" href="pn532_8c_source.html#l00261">spi_write_byte()</a>, and <a class="el" href="pn532_8h_source.html#l00142">pn532_t::transport</a>.</p>
+<p class="reference">References <a class="el" href="pn532_8c_source.html#l00131">GPIO_LEVEL_HIGH</a>, <a class="el" href="pn532_8c_source.html#l00130">GPIO_LEVEL_LOW</a>, <a class="el" href="pn532_8c_source.html#l00352">i2c_read_ready()</a>, <a class="el" href="pn532_8h_source.html#l00146">pn532_t::pin_cs</a>, <a class="el" href="pn532_8c_source.html#l00117">PN532_CS_TOGGLE_DELAY_MS</a>, <a class="el" href="pn532_8c_source.html#l00093">PN532_SPI_STATREAD</a>, <a class="el" href="pn532_8h_source.html#l00078">PN532_TRANSPORT_I2C</a>, <a class="el" href="pn532_8c_source.html#l00273">spi_read_byte()</a>, <a class="el" href="pn532_8c_source.html#l00264">spi_write_byte()</a>, and <a class="el" href="pn532_8h_source.html#l00142">pn532_t::transport</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00486">send_command_check_ack()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00489">send_command_check_ack()</a>.</p>
 
 </div>
 </div>
@@ -2422,11 +2499,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00486">486</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00489">489</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">References <a class="el" href="pn532_8c_source.html#l00410">check_ack()</a>, <a class="el" href="pn532_8h_source.html#l00155">pn532_t::fail_count</a>, <a class="el" href="pn532_8c_source.html#l00025">PN532_LOG_TAG</a>, <a class="el" href="pn532_8c_source.html#l00120">PN532_POLL_INTERVAL_MS</a>, <a class="el" href="pn532_8c_source.html#l00096">PN532_SPI_READY</a>, <a class="el" href="pn532_8c_source.html#l00363">read_ready()</a>, and <a class="el" href="pn532_8c_source.html#l00434">write_command()</a>.</p>
+<p class="reference">References <a class="el" href="pn532_8c_source.html#l00413">check_ack()</a>, <a class="el" href="pn532_8h_source.html#l00155">pn532_t::fail_count</a>, <a class="el" href="pn532_8c_source.html#l00025">PN532_LOG_TAG</a>, <a class="el" href="pn532_8c_source.html#l00120">PN532_POLL_INTERVAL_MS</a>, <a class="el" href="pn532_8c_source.html#l00096">PN532_SPI_READY</a>, <a class="el" href="pn532_8c_source.html#l00366">read_ready()</a>, and <a class="el" href="pn532_8c_source.html#l00437">write_command()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00907">pn532_get_firmware_version()</a>, <a class="el" href="pn532_8c_source.html#l00996">pn532_read_passive_target_id()</a>, <a class="el" href="pn532_8c_source.html#l01126">pn532_release_target()</a>, <a class="el" href="pn532_8c_source.html#l00950">pn532_rf_configuration()</a>, <a class="el" href="pn532_8c_source.html#l00973">pn532_sam_config()</a>, and <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>, <a class="el" href="pn532_8c_source.html#l01058">pn532_read_passive_target_id()</a>, <a class="el" href="pn532_8c_source.html#l01194">pn532_release_target()</a>, <a class="el" href="pn532_8c_source.html#l01010">pn532_rf_configuration()</a>, <a class="el" href="pn532_8c_source.html#l01034">pn532_sam_config()</a>, and <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>.</p>
 
 </div>
 </div>
@@ -2453,11 +2530,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00270">270</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00273">273</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
 <p class="reference">References <a class="el" href="pn532_8c_source.html#l00101">PN532_SPI_BITS</a>, and <a class="el" href="pn532_8h_source.html#l00145">pn532_t::spi</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00380">read_data()</a>, <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>, and <a class="el" href="pn532_8c_source.html#l00363">read_ready()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00383">read_data()</a>, <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>, and <a class="el" href="pn532_8c_source.html#l00366">read_ready()</a>.</p>
 
 </div>
 </div>
@@ -2488,11 +2565,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00261">261</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00264">264</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
 <p class="reference">References <a class="el" href="pn532_8c_source.html#l00101">PN532_SPI_BITS</a>, and <a class="el" href="pn532_8h_source.html#l00145">pn532_t::spi</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00647">pn532_init_spi()</a>, <a class="el" href="pn532_8c_source.html#l00854">pn532_recover()</a>, <a class="el" href="pn532_8c_source.html#l00380">read_data()</a>, <a class="el" href="pn532_8c_source.html#l00554">read_data_apdu_frame()</a>, <a class="el" href="pn532_8c_source.html#l00363">read_ready()</a>, and <a class="el" href="pn532_8c_source.html#l00434">write_command()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00705">pn532_init_spi()</a>, <a class="el" href="pn532_8c_source.html#l00912">pn532_recover()</a>, <a class="el" href="pn532_8c_source.html#l00383">read_data()</a>, <a class="el" href="pn532_8c_source.html#l00612">read_data_apdu_frame()</a>, <a class="el" href="pn532_8c_source.html#l00366">read_ready()</a>, and <a class="el" href="pn532_8c_source.html#l00437">write_command()</a>.</p>
 
 </div>
 </div>
@@ -2528,11 +2605,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00434">434</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00437">437</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">References <a class="el" href="pn532_8c_source.html#l00131">GPIO_LEVEL_HIGH</a>, <a class="el" href="pn532_8c_source.html#l00130">GPIO_LEVEL_LOW</a>, <a class="el" href="pn532_8c_source.html#l00334">i2c_tx()</a>, <a class="el" href="pn532_8h_source.html#l00146">pn532_t::pin_cs</a>, <a class="el" href="pn532_8c_source.html#l00117">PN532_CS_TOGGLE_DELAY_MS</a>, <a class="el" href="pn532_8c_source.html#l00151">PN532_FRAME_TFI_OVERHEAD</a>, <a class="el" href="pn532_8c_source.html#l00056">PN532_HOSTTOPN532</a>, <a class="el" href="pn532_8c_source.html#l00109">PN532_I2C_TX_MAX</a>, <a class="el" href="pn532_8c_source.html#l00055">PN532_POSTAMBLE</a>, <a class="el" href="pn532_8c_source.html#l00051">PN532_PREAMBLE</a>, <a class="el" href="pn532_8c_source.html#l00094">PN532_SPI_DATAWRITE</a>, <a class="el" href="pn532_8c_source.html#l00054">PN532_STARTCODE2</a>, <a class="el" href="pn532_8h_source.html#l00078">PN532_TRANSPORT_I2C</a>, <a class="el" href="pn532_8c_source.html#l00261">spi_write_byte()</a>, and <a class="el" href="pn532_8h_source.html#l00142">pn532_t::transport</a>.</p>
+<p class="reference">References <a class="el" href="pn532_8c_source.html#l00131">GPIO_LEVEL_HIGH</a>, <a class="el" href="pn532_8c_source.html#l00130">GPIO_LEVEL_LOW</a>, <a class="el" href="pn532_8c_source.html#l00337">i2c_tx()</a>, <a class="el" href="pn532_8h_source.html#l00146">pn532_t::pin_cs</a>, <a class="el" href="pn532_8c_source.html#l00117">PN532_CS_TOGGLE_DELAY_MS</a>, <a class="el" href="pn532_8c_source.html#l00151">PN532_FRAME_TFI_OVERHEAD</a>, <a class="el" href="pn532_8c_source.html#l00056">PN532_HOSTTOPN532</a>, <a class="el" href="pn532_8c_source.html#l00109">PN532_I2C_TX_MAX</a>, <a class="el" href="pn532_8c_source.html#l00055">PN532_POSTAMBLE</a>, <a class="el" href="pn532_8c_source.html#l00051">PN532_PREAMBLE</a>, <a class="el" href="pn532_8c_source.html#l00094">PN532_SPI_DATAWRITE</a>, <a class="el" href="pn532_8c_source.html#l00054">PN532_STARTCODE2</a>, <a class="el" href="pn532_8h_source.html#l00078">PN532_TRANSPORT_I2C</a>, <a class="el" href="pn532_8c_source.html#l00264">spi_write_byte()</a>, and <a class="el" href="pn532_8h_source.html#l00142">pn532_t::transport</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00486">send_command_check_ack()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00489">send_command_check_ack()</a>.</p>
 
 </div>
 </div>
@@ -2560,9 +2637,9 @@ Variables</h2></td></tr>
 <div class="line">    0x00U, 0x00U, 0xFFU, 0x00U, 0xFFU, 0x00U</div>
 <div class="line">}</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00234">234</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00236">236</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00410">check_ack()</a>, and <a class="el" href="pn532_8c_source.html#l00854">pn532_recover()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00413">check_ack()</a>, and <a class="el" href="pn532_8c_source.html#l00912">pn532_recover()</a>.</p>
 
 </div>
 </div>
@@ -2588,7 +2665,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00025">25</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00300">i2c_reopen()</a>, <a class="el" href="pn532_8c_source.html#l00907">pn532_get_firmware_version()</a>, <a class="el" href="pn532_8c_source.html#l00884">pn532_init()</a>, <a class="el" href="pn532_8c_source.html#l00707">pn532_init_i2c()</a>, <a class="el" href="pn532_8c_source.html#l00854">pn532_recover()</a>, <a class="el" href="pn532_8c_source.html#l01037">pn532_send_apdu()</a>, <a class="el" href="pn532_8c_source.html#l00789">pn532_wakeup()</a>, and <a class="el" href="pn532_8c_source.html#l00486">send_command_check_ack()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00303">i2c_reopen()</a>, <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>, <a class="el" href="pn532_8c_source.html#l00942">pn532_init()</a>, <a class="el" href="pn532_8c_source.html#l00765">pn532_init_i2c()</a>, <a class="el" href="pn532_8c_source.html#l00912">pn532_recover()</a>, <a class="el" href="pn532_8c_source.html#l01100">pn532_send_apdu()</a>, <a class="el" href="pn532_8c_source.html#l00847">pn532_wakeup()</a>, and <a class="el" href="pn532_8c_source.html#l00489">send_command_check_ack()</a>.</p>
 
 </div>
 </div>
@@ -2615,9 +2692,9 @@ Variables</h2></td></tr>
 <div class="line">    0x00U, 0x00U, 0xFFU, 0x06U, 0xFAU, 0xD5U, 0x03U</div>
 <div class="line">}</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00239">239</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00241">241</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00907">pn532_get_firmware_version()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00965">pn532_get_firmware_version()</a>.</p>
 
 </div>
 </div>
@@ -2641,9 +2718,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00290">290</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00293">293</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00300">i2c_reopen()</a>, and <a class="el" href="pn532_8c_source.html#l00707">pn532_init_i2c()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00303">i2c_reopen()</a>, and <a class="el" href="pn532_8c_source.html#l00765">pn532_init_i2c()</a>.</p>
 
 </div>
 </div>
@@ -2667,9 +2744,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00291">291</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pn532_8c_source.html#l00294">294</a> of file <a class="el" href="pn532_8c_source.html">pn532.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00300">i2c_reopen()</a>, and <a class="el" href="pn532_8c_source.html#l00707">pn532_init_i2c()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pn532_8c_source.html#l00303">i2c_reopen()</a>, and <a class="el" href="pn532_8c_source.html#l00765">pn532_init_i2c()</a>.</p>
 
 </div>
 </div>

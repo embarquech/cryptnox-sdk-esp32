@@ -219,7 +219,7 @@ CryptnoxWallet </dd></dl>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Number of plaintext bytes written to <code class="param">out</code>, or <code>0</code> on failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00147">147</a> of file <a class="el" href="esp32__crypto__provider_8cpp_source.html">esp32_crypto_provider.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00153">153</a> of file <a class="el" href="esp32__crypto__provider_8cpp_source.html">esp32_crypto_provider.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00047">AES_BLOCK_SIZE_BYTES</a>, <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00048">AES_KEY_BITS_PER_BYTE</a>, <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00055">BIT_PADDING_MARKER</a>, <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00063">MBEDTLS_OK</a>, and <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00056">PADDING_ZERO_FILL</a>.</p>
 
@@ -351,7 +351,7 @@ CryptnoxWallet </dd></dl>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><code>true</code> on success, <code>false</code> if point multiplication fails or a pointer argument is <code>NULL</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00211">211</a> of file <a class="el" href="esp32__crypto__provider_8cpp_source.html">esp32_crypto_provider.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00221">221</a> of file <a class="el" href="esp32__crypto__provider_8cpp_source.html">esp32_crypto_provider.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00026">toCurve()</a>, <a class="el" href="uECC__esp32_8cpp_source.html#l00144">uECC_shared_secret()</a>, and <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00066">UECC_SUCCESS</a>.</p>
 
@@ -414,9 +414,9 @@ CryptnoxWallet </dd></dl>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><code>true</code> if the signature is valid, <code>false</code> otherwise (including on NULL arguments or malformed DER). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00250">250</a> of file <a class="el" href="esp32__crypto__provider_8cpp_source.html">esp32_crypto_provider.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00260">260</a> of file <a class="el" href="esp32__crypto__provider_8cpp_source.html">esp32_crypto_provider.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00026">toCurve()</a>, <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00066">UECC_SUCCESS</a>, and <a class="el" href="uECC__esp32_8cpp_source.html#l00210">uECC_verify()</a>.</p>
+<p class="reference">References <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00026">toCurve()</a>, <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00066">UECC_SUCCESS</a>, and <a class="el" href="uECC__esp32_8cpp_source.html#l00211">uECC_verify()</a>.</p>
 
 </div>
 </div>
@@ -466,7 +466,7 @@ CryptnoxWallet </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd><code>true</code> on success, <code>false</code> on RNG or key-generation failure.</dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>Ensure Wi-Fi or BT is active before calling this to guarantee full TRNG entropy (SEC-001). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00223">223</a> of file <a class="el" href="esp32__crypto__provider_8cpp_source.html">esp32_crypto_provider.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00233">233</a> of file <a class="el" href="esp32__crypto__provider_8cpp_source.html">esp32_crypto_provider.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00026">toCurve()</a>, <a class="el" href="uECC__esp32_8cpp_source.html#l00092">uECC_make_key()</a>, and <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00066">UECC_SUCCESS</a>.</p>
 
@@ -512,7 +512,7 @@ CryptnoxWallet </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd><code>true</code> on success, <code>false</code> if <code class="param">dest</code> is <code>NULL</code> or <code class="param">size</code> is <code>0</code>.</dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>In production firmware, call this only after Wi-Fi or BT has been started to ensure full entropy. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00239">239</a> of file <a class="el" href="esp32__crypto__provider_8cpp_source.html">esp32_crypto_provider.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="esp32__crypto__provider_8cpp_source.html#l00249">249</a> of file <a class="el" href="esp32__crypto__provider_8cpp_source.html">esp32_crypto_provider.cpp</a>.</p>
 
 </div>
 </div>
