@@ -205,8 +205,9 @@ static bool pn532_rf_configuration(pn532_t *dev, uint8_t cfg_item,
 
 /* PN532 normal-frame structure: 5-byte header (preamble+start1+start2+LEN+LCS)
  * followed by LEN data bytes, then 2-byte tail (DCS+postamble). */
-#define PN532_FRAME_HDR_LEN   (5U)
-#define PN532_FRAME_TAIL_LEN  (2U)
+#define PN532_FRAME_HDR_LEN    (5U)
+#define PN532_FRAME_TAIL_LEN   (2U)
+#define PN532_FRAME_LCS_OFFSET (4U)
 
 /* PN532 extended-frame indicator and structure.
  * Triggered when frame[3]==0xFF and frame[4]==0xFF.
@@ -216,6 +217,7 @@ static bool pn532_rf_configuration(pn532_t *dev, uint8_t cfg_item,
 #define PN532_EXT_FRAME_HDR_LEN        (8U)
 #define PN532_EXT_FRAME_LENHI_OFFSET   (5U)
 #define PN532_EXT_FRAME_LENLO_OFFSET   (6U)
+#define PN532_EXT_FRAME_LCS_OFFSET     (7U)
 #define PN532_EXT_EXCHANGE_ERR_OFFSET  (10U)
 #define PN532_EXT_EXCHANGE_DATA_OFFSET (11U)
 
@@ -245,6 +247,7 @@ static const uint8_t pn532_response_fw[PN532_FIRMWARE_HDR_LEN] = {
  ******************************************************************/
 
 static bool pn532_buffer_equal(const uint8_t *lhs, const uint8_t *rhs, uint8_t len);
+static bool pn532_frame_checksums_ok(const uint8_t *frame, uint16_t frame_len);
 static void pn532_wakeup(pn532_t *dev);
 static void pn532_recover(pn532_t *dev);
 
@@ -544,6 +547,61 @@ static bool send_command_check_ack(pn532_t *dev, const uint8_t *cmd,
     }
 
     return result;
+}
+
+/** @brief LEN/LCS and DCS of a received PN532 frame, normal or extended. */
+static bool pn532_frame_checksums_ok(const uint8_t *frame, uint16_t frame_len)
+{
+    bool ok = false;
+    const uint16_t tail = (uint16_t)PN532_FRAME_TAIL_LEN;
+    const uint16_t min_normal = (uint16_t)PN532_FRAME_HDR_LEN + tail;
+
+    if ((frame != NULL) && (frame_len >= min_normal)) {
+        const bool ext = ((frame[PN532_EXCHANGE_LEN_OFFSET] == PN532_EXT_FRAME_INDICATOR) &&
+                          (frame[PN532_EXCHANGE_LEN_OFFSET + 1U] == PN532_EXT_FRAME_INDICATOR));
+        uint16_t hdr = (uint16_t)PN532_FRAME_HDR_LEN;
+        uint16_t body = 0U;
+        bool lcs_ok = false;
+        bool header_ok = true;
+
+        if (ext) {
+            const uint16_t min_ext = (uint16_t)PN532_EXT_FRAME_HDR_LEN + tail;
+            if (frame_len < min_ext) {
+                header_ok = false;
+            } else {
+                uint16_t len_hi = (uint16_t)frame[PN532_EXT_FRAME_LENHI_OFFSET];
+                uint16_t len_lo = (uint16_t)frame[PN532_EXT_FRAME_LENLO_OFFSET];
+                hdr = (uint16_t)PN532_EXT_FRAME_HDR_LEN;
+                body = (uint16_t)((len_hi << PN532_BYTE_SHIFT_BITS) | len_lo);
+                lcs_ok = ((uint8_t)(frame[PN532_EXT_FRAME_LENHI_OFFSET]
+                                    + frame[PN532_EXT_FRAME_LENLO_OFFSET]
+                                    + frame[PN532_EXT_FRAME_LCS_OFFSET]) == 0U);
+            }
+        } else {
+            body = (uint16_t)frame[PN532_EXCHANGE_LEN_OFFSET];
+            lcs_ok = ((uint8_t)(frame[PN532_EXCHANGE_LEN_OFFSET]
+                                + frame[PN532_FRAME_LCS_OFFSET]) == 0U);
+        }
+
+        if (header_ok && lcs_ok) {
+            uint16_t hdr_tail = hdr + tail;
+            if (frame_len >= hdr_tail) {
+                uint16_t max_body = frame_len - hdr_tail;
+                if (body <= max_body) {
+                    uint8_t sum = 0U;
+                    uint16_t i = 0U;
+                    uint16_t body_end = hdr + body;
+                    for (i = hdr; i < body_end; i++) {
+                        sum = (uint8_t)(sum + frame[i]);
+                    }
+                    sum = (uint8_t)(sum + frame[body_end]);  /* DCS */
+                    ok = (sum == 0U);
+                }
+            }
+        }
+    }
+
+    return ok;
 }
 
 /* Read one complete PN532 response frame within a single CS-low window.
@@ -922,7 +980,9 @@ uint32_t pn532_get_firmware_version(pn532_t *dev)
         ESP_LOG_BUFFER_HEX_LEVEL(PN532_LOG_TAG, pn532_packetbuffer,
                                  PN532_FIRMWARE_RESP_LEN, ESP_LOG_INFO);
 
-        if (!pn532_buffer_equal(pn532_packetbuffer, pn532_response_fw, PN532_FIRMWARE_HDR_LEN)) {
+        if (!pn532_frame_checksums_ok(pn532_packetbuffer, (uint16_t)PN532_FIRMWARE_RESP_LEN)) {
+            ESP_LOGE(PN532_LOG_TAG, "Firmware frame checksum mismatch");
+        } else if (!pn532_buffer_equal(pn532_packetbuffer, pn532_response_fw, PN532_FIRMWARE_HDR_LEN)) {
             ESP_LOGE(PN532_LOG_TAG, "Unexpected firmware response");
         } else {
             response = (uint32_t)pn532_packetbuffer[PN532_FW_IC_OFFSET];
@@ -963,7 +1023,8 @@ static bool pn532_rf_configuration(pn532_t *dev, uint8_t cfg_item,
         if (send_command_check_ack(dev, pn532_packetbuffer,
                                    (uint8_t)(2U + data_len), PN532_CMD_TIMEOUT_MS)) {
             read_data(dev, pn532_packetbuffer, PN532_RFCFG_RESP_LEN);
-            result = (pn532_packetbuffer[PN532_RFCFG_RESP_CODE_OFF] == PN532_RFCFG_RESP_CODE);
+            result = (pn532_frame_checksums_ok(pn532_packetbuffer, (uint16_t)PN532_RFCFG_RESP_LEN) &&
+                      (pn532_packetbuffer[PN532_RFCFG_RESP_CODE_OFF] == PN532_RFCFG_RESP_CODE));
         }
     }
 
@@ -987,7 +1048,8 @@ bool pn532_sam_config(pn532_t *dev)
 
     if (ack_received) {
         read_data(dev, pn532_packetbuffer, PN532_SAM_RESP_LEN);
-        result = (pn532_packetbuffer[PN532_SAM_RESP_CODE_OFFSET] == PN532_SAM_RESP_CODE);
+        result = (pn532_frame_checksums_ok(pn532_packetbuffer, (uint16_t)PN532_SAM_RESP_LEN) &&
+                  (pn532_packetbuffer[PN532_SAM_RESP_CODE_OFFSET] == PN532_SAM_RESP_CODE));
     }
 
     return result;
@@ -1016,7 +1078,8 @@ uint32_t pn532_read_passive_target_id(pn532_t *dev, uint8_t cardbaudrate)
     if (ack_received) {
         read_data(dev, pn532_packetbuffer, PN532_PASSIVE_RESP_LEN);
 
-        if (pn532_packetbuffer[PN532_PASSIVE_NUM_TARGETS_OFFSET] == PN532_PASSIVE_EXPECTED_TARGETS) {
+        if (pn532_frame_checksums_ok(pn532_packetbuffer, (uint16_t)PN532_PASSIVE_RESP_LEN) &&
+            (pn532_packetbuffer[PN532_PASSIVE_NUM_TARGETS_OFFSET] == PN532_PASSIVE_EXPECTED_TARGETS)) {
             uint8_t uid_len = pn532_packetbuffer[PN532_PASSIVE_UID_LEN_OFFSET];
             uint8_t i = 0U;
             if (uid_len > (uint8_t)PN532_PASSIVE_UID_MAX_LEN) {
@@ -1059,57 +1122,62 @@ bool pn532_send_apdu(pn532_t *dev, const uint8_t *apdu, uint8_t apdu_len,
         if (ack_received) {
             uint16_t frame_len = read_data_apdu_frame(dev, frame, (uint16_t)PN532_EXCHANGE_FRAME_MAX);
 
-            bool is_extended = ((frame[PN532_EXCHANGE_LEN_OFFSET] == PN532_EXT_FRAME_INDICATOR) &&
-                                (frame[PN532_EXCHANGE_LEN_OFFSET + 1U] == PN532_EXT_FRAME_INDICATOR));
-
-            uint8_t err_byte = 0U;
-            uint16_t data_offset = 0U;
-            uint16_t data_len = 0U;
-
-            if (is_extended) {
-                uint16_t body_len = ((uint16_t)frame[PN532_EXT_FRAME_LENHI_OFFSET] << 8U)
-                                  | (uint16_t)frame[PN532_EXT_FRAME_LENLO_OFFSET];
-                err_byte    = frame[PN532_EXT_EXCHANGE_ERR_OFFSET];
-                data_offset = (uint16_t)PN532_EXT_EXCHANGE_DATA_OFFSET;
-                data_len    = (body_len >= (uint16_t)PN532_EXCHANGE_LEN_BIAS)
-                            ? (body_len - (uint16_t)PN532_EXCHANGE_LEN_BIAS)
-                            : 0U;
+            if (!pn532_frame_checksums_ok(frame, frame_len)) {
+                ESP_LOGE(PN532_LOG_TAG, "APDU INS=0x%02X: frame checksum mismatch",
+                         (unsigned)apdu[1]);
             } else {
-                uint8_t len_field = frame[PN532_EXCHANGE_LEN_OFFSET];
-                err_byte    = frame[PN532_EXCHANGE_STATUS_OFFSET];
-                data_offset = (uint16_t)PN532_EXCHANGE_DATA_OFFSET;
-                if (len_field >= (uint8_t)PN532_EXCHANGE_LEN_BIAS) {
-                    uint8_t raw_data_len = (uint8_t)(len_field - (uint8_t)PN532_EXCHANGE_LEN_BIAS);
-                    data_len = (uint16_t)raw_data_len;
-                } else {
-                    data_len = 0U;
-                }
-            }
+                bool is_extended = ((frame[PN532_EXCHANGE_LEN_OFFSET] == PN532_EXT_FRAME_INDICATOR) &&
+                                    (frame[PN532_EXCHANGE_LEN_OFFSET + 1U] == PN532_EXT_FRAME_INDICATOR));
 
-            /* LEN comes from the card: the DataOut it announces must actually
-             * be inside the bytes we read, otherwise the frame is truncated. */
-            bool frame_complete = ((uint32_t)data_offset + (uint32_t)data_len
-                                   + (uint32_t)PN532_FRAME_TAIL_LEN) <= (uint32_t)frame_len;
+                uint8_t err_byte = 0U;
+                uint16_t data_offset = 0U;
+                uint16_t data_len = 0U;
 
-            if (!frame_complete) {
-                ESP_LOGE(PN532_LOG_TAG, "APDU INS=0x%02X: oversized frame (%u read, %u announced)",
-                         (unsigned)apdu[1], (unsigned)frame_len,
-                         (unsigned)((uint32_t)data_offset + (uint32_t)data_len
-                                    + (uint32_t)PN532_FRAME_TAIL_LEN));
-            } else if (err_byte == PN532_EXCHANGE_STATUS_OK) {
-                /* CW_NfcTransport contract: a response that does not fit fails,
-                 * it is never truncated and reported as complete. */
-                if (pn532_safe_memcpy(response, (size_t)*response_len, &frame[data_offset],
-                                      (size_t)data_len) || (data_len == 0U)) {
-                    *response_len = data_len;
-                    result = true;
+                if (is_extended) {
+                    uint16_t body_len = ((uint16_t)frame[PN532_EXT_FRAME_LENHI_OFFSET] << 8U)
+                                      | (uint16_t)frame[PN532_EXT_FRAME_LENLO_OFFSET];
+                    err_byte    = frame[PN532_EXT_EXCHANGE_ERR_OFFSET];
+                    data_offset = (uint16_t)PN532_EXT_EXCHANGE_DATA_OFFSET;
+                    data_len    = (body_len >= (uint16_t)PN532_EXCHANGE_LEN_BIAS)
+                                ? (body_len - (uint16_t)PN532_EXCHANGE_LEN_BIAS)
+                                : 0U;
                 } else {
-                    ESP_LOGE(PN532_LOG_TAG, "APDU INS=0x%02X: response %u B exceeds capacity %u B",
-                             (unsigned)apdu[1], (unsigned)data_len, (unsigned)*response_len);
+                    uint8_t len_field = frame[PN532_EXCHANGE_LEN_OFFSET];
+                    err_byte    = frame[PN532_EXCHANGE_STATUS_OFFSET];
+                    data_offset = (uint16_t)PN532_EXCHANGE_DATA_OFFSET;
+                    if (len_field >= (uint8_t)PN532_EXCHANGE_LEN_BIAS) {
+                        uint8_t raw_data_len = (uint8_t)(len_field - (uint8_t)PN532_EXCHANGE_LEN_BIAS);
+                        data_len = (uint16_t)raw_data_len;
+                    } else {
+                        data_len = 0U;
+                    }
                 }
-            } else {
-                ESP_LOGE(PN532_LOG_TAG, "APDU INS=0x%02X: ERR=0x%02X",
-                         (unsigned)apdu[1], (unsigned)err_byte);
+
+                /* LEN comes from the card: the DataOut it announces must actually
+                 * be inside the bytes we read, otherwise the frame is truncated. */
+                bool frame_complete = ((uint32_t)data_offset + (uint32_t)data_len
+                                       + (uint32_t)PN532_FRAME_TAIL_LEN) <= (uint32_t)frame_len;
+
+                if (!frame_complete) {
+                    ESP_LOGE(PN532_LOG_TAG, "APDU INS=0x%02X: oversized frame (%u read, %u announced)",
+                             (unsigned)apdu[1], (unsigned)frame_len,
+                             (unsigned)((uint32_t)data_offset + (uint32_t)data_len
+                                        + (uint32_t)PN532_FRAME_TAIL_LEN));
+                } else if (err_byte == PN532_EXCHANGE_STATUS_OK) {
+                    /* CW_NfcTransport contract: a response that does not fit fails,
+                     * it is never truncated and reported as complete. */
+                    if (pn532_safe_memcpy(response, (size_t)*response_len, &frame[data_offset],
+                                          (size_t)data_len) || (data_len == 0U)) {
+                        *response_len = data_len;
+                        result = true;
+                    } else {
+                        ESP_LOGE(PN532_LOG_TAG, "APDU INS=0x%02X: response %u B exceeds capacity %u B",
+                                 (unsigned)apdu[1], (unsigned)data_len, (unsigned)*response_len);
+                    }
+                } else {
+                    ESP_LOGE(PN532_LOG_TAG, "APDU INS=0x%02X: ERR=0x%02X",
+                             (unsigned)apdu[1], (unsigned)err_byte);
+                }
             }
         } else {
             ESP_LOGE(PN532_LOG_TAG, "APDU INS=0x%02X: no ACK", (unsigned)apdu[1]);
@@ -1140,7 +1208,8 @@ bool pn532_release_target(pn532_t *dev)
 
     if (ack_received) {
         read_data(dev, resp, PN532_INRELEASE_RESP_LEN);
-        result = (resp[PN532_EXCHANGE_STATUS_OFFSET] == PN532_EXCHANGE_STATUS_OK);
+        result = (pn532_frame_checksums_ok(resp, (uint16_t)PN532_INRELEASE_RESP_LEN) &&
+                  (resp[PN532_EXCHANGE_STATUS_OFFSET] == PN532_EXCHANGE_STATUS_OK));
     }
 
     return result;

@@ -96,15 +96,18 @@ uint16_t ESP32CryptoProvider::aesCbcEncrypt(const uint8_t* in, uint16_t len, uin
         uint16_t encLen = 0U;
 
         if (bitPadding) {
-            /* Round up to next block boundary after appending the 0x80 marker. */
-            uint32_t paddedLen32 = ((static_cast<uint32_t>(len) + 1U + (AES_BLOCK_SIZE_BYTES - 1U)) / AES_BLOCK_SIZE_BYTES) * AES_BLOCK_SIZE_BYTES;
-            uint16_t paddedLen   = static_cast<uint16_t>(paddedLen32);
+            /* Round up in uint32_t and test that width before narrowing.
+             * Casting first truncates len 65520..65535 to 0, the bound
+             * passes, and padBuf[len] writes far past the stack buffer. */
+            const uint32_t paddedLen32 =
+                ((static_cast<uint32_t>(len) + 1U + (AES_BLOCK_SIZE_BYTES - 1U))
+                 / AES_BLOCK_SIZE_BYTES) * AES_BLOCK_SIZE_BYTES;
 
-            if (paddedLen <= static_cast<uint16_t>(AES_PAD_BUF_SIZE)) {
+            if (paddedLen32 <= static_cast<uint32_t>(AES_PAD_BUF_SIZE)) {
                 (void)CW_Utils::safe_memcpy(padBuf, sizeof(padBuf), in, static_cast<size_t>(len));
                 padBuf[static_cast<size_t>(len)] = BIT_PADDING_MARKER;
                 /* Remaining bytes already zero from initialisation. */
-                encLen = paddedLen;
+                encLen = static_cast<uint16_t>(paddedLen32);
             }
         } else {
             if (len <= static_cast<uint16_t>(AES_PAD_BUF_SIZE)) {
@@ -134,6 +137,9 @@ uint16_t ESP32CryptoProvider::aesCbcEncrypt(const uint8_t* in, uint16_t len, uin
                 result = encLen;
             }
         }
+
+        /* padBuf holds the cleartext, including a VERIFY PIN payload. */
+        CW_Utils::secure_wipe(padBuf, sizeof(padBuf));
     }
 
     return result;
@@ -175,11 +181,15 @@ uint16_t ESP32CryptoProvider::aesCbcDecrypt(uint8_t* in, uint16_t len, uint8_t* 
                      * skip 0x00 bytes, then expect the 0x80 marker byte.
                      * padPos ends at the index of the 0x80 byte on success. */
                     uint16_t padPos    = len;
+                    uint16_t scanned   = 0U;
                     bool     found     = false;
                     bool     searching = true;
 
-                    while ((padPos != static_cast<uint16_t>(0U)) && searching) {
+                    /* ISO/IEC 9797-1 Method 2 padding is at most one block. */
+                    while ((padPos != static_cast<uint16_t>(0U)) && searching &&
+                           (scanned < static_cast<uint16_t>(AES_BLOCK_SIZE_BYTES))) {
                         padPos--;
+                        scanned++;
                         if (out[padPos] == BIT_PADDING_MARKER) {
                             found     = true;
                             searching = false;

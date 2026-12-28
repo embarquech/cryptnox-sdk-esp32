@@ -375,7 +375,8 @@ TEST_CASE("extractCardEphemeralKey: extracts 64-byte key from synthetic certific
     uint8_t fullKey65[SC_CERT_KEY65_BYTES] = { 0U };
 
     CW_SecureChannel channel(s_scriptedTransport, s_logger, s_crypto, s_platform);
-    bool ok = channel.extractCardEphemeralKey(cert, pubKey, fullKey65);
+    bool ok = CW_SecureChannel::extractCardEphemeralKey(
+        cert, static_cast<uint8_t>(sizeof(cert)), pubKey, fullKey65);
 
     TEST_ASSERT_TRUE(ok);
 
@@ -392,7 +393,19 @@ TEST_CASE("extractCardEphemeralKey: null cert pointer returns false", "[secure_c
     uint8_t pubKey[SC_EC_PUBKEY_BYTES] = { 0U };
 
     CW_SecureChannel channel(s_scriptedTransport, s_logger, s_crypto, s_platform);
-    bool ok = channel.extractCardEphemeralKey(NULL, pubKey, NULL);
+    bool ok = CW_SecureChannel::extractCardEphemeralKey(NULL, 0U, pubKey, NULL);
+
+    TEST_ASSERT_FALSE(ok);
+}
+
+TEST_CASE("extractCardEphemeralKey: short certificate returns false", "[secure_channel]")
+{
+    uint8_t cert[SC_CERT_TOTAL_BYTES] = { 0U };
+    uint8_t pubKey[SC_EC_PUBKEY_BYTES] = { 0U };
+    cert[SC_CERT_KEY_OFFSET] = 0x04U;
+
+    bool ok = CW_SecureChannel::extractCardEphemeralKey(
+        cert, static_cast<uint8_t>(SC_CERT_TOTAL_BYTES - 1U), pubKey, NULL);
 
     TEST_ASSERT_FALSE(ok);
 }
